@@ -80,6 +80,7 @@ blockquote{margin:0;padding:12px 14px;background:var(--sv);border-radius:10px;fo
 .mazo1 i:nth-child(3){overflow-wrap:anywhere}.mazo1.mezcla i:nth-child(3){font-size:20px}
 .flor{text-align:center;border:2px solid var(--oro);border-radius:12px;padding:18px 14px;background:var(--sv)}
 .flor svg{display:block;width:100%;max-width:220px;height:auto;margin:0 auto 10px;background:radial-gradient(circle,#fffdf9 55%,transparent 72%)}
+.flor figure{margin:0 0 10px}.flor img{display:block;width:100%;max-width:330px;height:auto;margin:0 auto;border-radius:10px}.flor figcaption{font-size:11px;opacity:.7;margin-top:4px}.flor figcaption a{color:inherit}
 .flor h3{margin:0;font:400 clamp(24px,7vw,34px)/1.1 var(--f1);text-transform:uppercase}.flor p{font-size:19px;line-height:1.4;margin:8px 0 0}
 #msg{background:var(--oro);border-radius:8px;padding:10px 14px}
 </style>
@@ -310,6 +311,16 @@ function dibujo(n){
     [0,1,2].forEach(i=>o.push(`<path d="M${40+i*10} ${178+i*7}q15-9 30 0t30 0t30 0t${30-i*20} 0" stroke="${d}" fill="none" stroke-width="1.5"/>`))}
   return `<svg viewBox="0 0 200 200" aria-hidden="true">${o.join('')}</svg>`;
 }
+// fotos de Wikimedia Commons en el orden de FLORES: [archivo, autor, licencia]
+const FOTOS=[["2/26/Agrimonia_eupatoria_-_Keila.jpg","Ivar Leidus","CC BY-SA 4.0"],["c/c4/Populus_tremula%28male%2920150407_2846.jpg","Bff","CC BY-SA 4.0"],["d/d6/Copper_beech_%28Fagus_sylvatica_f_purpurea%29_-_flowers_-_geograph.org.uk_-_5747956.jpg","Evelyn Simak","CC BY-SA 2.0"],["a/a0/Centaurium_erythraea_flowers_%28cropped%29.JPG","MurielBendel","CC BY-SA 4.0"],["7/72/Ceratostigma_Blooms_%28149017513%29.jpeg","Deborah Pickett","CC BY 3.0"],["0/0e/Blossom_of_Mirabelle_plum.jpg","Trachemys","CC BY-SA 3.0"],["4/40/Zwellende_bladknop_van_een_witte_paardenkastanje_%28Aesculus_hippocastanum%29_16-03-2022._%28d.j.b%29.jpg","Dominicus Johannes Bergsma","CC BY-SA 4.0"],["7/79/Bloem_van_een_wilde_cichorei_%28Cichorium_intybus%29_24-06-2026._%28actm.%29_01.jpg","Agnes Monkelbaan","CC BY-SA 4.0"],["a/a8/Clematis_vitalba_flowers_230702.jpg","","CC BY-SA 3.0"],["c/ca/Wild_Crab_%28Malus_sylvestris%29_%284584734506%29_%28cropped%29.jpg","AnemoneProjectors","CC BY-SA 2.0"],["1/1d/Flowers_of_Ulmus_procera_-detail.JPG","Rosser1954","CC BY-SA 4.0"],["b/b7/Gentianella_amarella_subsp._takedae_%28flower%29.jpg","Alpsdake","CC BY-SA 4.0"],["6/65/Ulex_europaeus3.jpg","Kurt Stüber","CC BY-SA 3.0"],["3/32/Calluna_vulgaris_kz28.jpg","Krzysztof Ziarnek, Kenraiz","CC BY-SA 4.0"],["4/42/Ilex_aquifolium_flowers.jpg","Meneerke bloem","CC BY-SA 3.0"],["1/12/Lonicera-caprifolium_Honeysuckle-Flowers_21353_%286861365094%29.jpg","Emilian Robert Vicol","CC BY 2.0"],["1/15/Carpinus_betulus_catkins_kz01.jpg","Krzysztof Ziarnek, Kenraiz","CC BY-SA 4.0"],["c/cf/Impatiens_glandulifera.JPG","СССР","CC BY-SA 2.5 ca"],["f/f4/Larch_female_flower_%2831840631616%29.jpg","Gilles San Martin","CC BY-SA 2.0"],["d/df/Mimulus_guttatus_kz07.jpg","Krzysztof Ziarnek, Kenraiz","CC BY-SA 4.0"],["c/c8/Sinapis_arvensis_PL.jpg","Paweł Ryszawa","CC BY-SA 4.0"],["f/fa/Quercus-robur-hanblomster.JPG","","CC BY-SA 3.0"],["9/9c/Olea_europaea_flowers_Mattinata.jpg","Nefronus","CC BY-SA 4.0"],["2/2a/Pinus_sylvestris_%28Scot%27s_Pine%29%2C_male_cones%2C_Overtoun_Estate%2C_Dunbartonshire%2C_Scotland.jpg","Rosser1954","CC BY-SA 4.0"],["1/1c/Aesculus_%C3%97_carnea_Kastanienallee_NDO%C3%96_058_Kastanienallee_Mai_2018-0626.jpg","Isiwal","CC BY-SA 4.0"],["3/3c/Helianthemum_nummularium_in_RN_du_Neouvielle_%282%29.jpg","Tournasol7","CC BY 4.0"],["c/c8/Ilsenburg%2C_Ilsetal%2C_Ilsef%C3%A4lle_--_2017_--_0143.jpg","Dietmar Rabich","CC BY-SA 4.0"],["5/58/Scleranthus_annuus_eF.jpg","Fornax","Dominio público"],["c/c5/Ornithogalum_umbellatum_003.JPG","H. Zell","CC BY-SA 3.0"],["8/89/Bl%C3%BCte_Edelkastanie.jpg","Naoneisig","Dominio público"],["1/10/Vervain_%28Verbena_officinalis%29_-_geograph.org.uk_-_4156848.jpg","Anne Burgess","CC BY-SA 2.0"],["4/46/Ornamental_grapevine_inflorescence.jpg","Qumarchi","CC BY-SA 4.0"],["e/e4/Juglans_regia_%27Laciniata%27_kz08.jpg","Krzysztof Ziarnek, Kenraiz","CC BY-SA 4.0"],["c/ca/Hottonia_palustris_kz.jpg","Krzysztof Ziarnek","CC BY-SA 3.0"],["0/09/Aesculus_hippocastanum_-_inflorescence.jpg","Bartosz Cuber","CC BY-SA 3.0"],["f/f9/Bromus_ramosus_IP0706072.JPG","Leo Michels","CC0"],["9/97/Bloem_van_een_Rosa_canina_01-06-2026._%28actm.%29.jpg","Agnes Monkelbaan","CC BY-SA 4.0"],["7/74/Salix_alba_012.jpg","Willow","CC BY-SA 2.5"]];
+// si la foto no carga, queda el dibujo
+function foto(n){
+  const [ruta,autor,lic]=FOTOS[n],nombre=ruta.split('/').pop(),f=el('figure'),im=el('img'),a=el('a','',['Foto: '+(autor||'Wikimedia Commons'),lic].join(', '));
+  im.src='https://thumb.wikimedia.org/wikipedia/commons/thumb/'+ruta+'/330px-'+nombre;im.alt='Foto de '+FLORES[n][0];
+  a.href='https://commons.wikimedia.org/wiki/File:'+nombre;a.target='_blank';a.rel='noopener';
+  const c=el('figcaption');c.append(a);f.append(im,c);
+  im.onerror=()=>{f.innerHTML=dibujo(n)};return f;
+}
 let barajandoFlor=false;
 // sale al azar entre las que menos han salido: ninguna se repite hasta completar las 38
 function eligeFlor(){
@@ -332,7 +343,7 @@ function pintaFlor(){
   if(barajandoFlor)return;
   const f=FLORES[dia().flor];
   if(f){
-    const t=el('div','flor');t.innerHTML=dibujo(dia().flor);t.append(el('h3','',f[0]),el('p','',f[1]));
+    const t=el('div','flor');t.append(foto(dia().flor),el('h3','',f[0]),el('p','',f[1]));
     $('mazoFlor').replaceChildren();$('flor').replaceChildren(el('h3','aplica','Mi flor de Bach'),t);return}
   $('flor').replaceChildren();
   $('mazoFlor').replaceChildren(...(hoy===real()&&cargado?[mazo('Mi flor','✿',barajarFlor)]:[]));
