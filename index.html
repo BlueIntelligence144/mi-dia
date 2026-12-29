@@ -21,14 +21,14 @@ h1 span,.script{font-family:var(--fs);text-transform:none;color:var(--ac);displa
 h1 span{font-size:.62em}
 #fecha{text-transform:uppercase;letter-spacing:.16em;font-size:12px;margin:8px 0 12px}
 h2{font:400 30px/1.1 var(--f1);text-transform:uppercase;letter-spacing:.02em;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--oro)}
-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--tx)}
-nav a{color:inherit;text-decoration:none;text-align:center;padding:10px 2px;font:400 18px var(--f1);text-transform:uppercase;letter-spacing:.04em}
+nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-block:1px solid var(--tx)}
+nav a{color:inherit;text-decoration:none;text-align:center;padding:10px 2px;font:400 clamp(14px,4vw,18px) var(--f1);text-transform:uppercase;letter-spacing:.04em}
 nav a[aria-current]{background:var(--tx);color:var(--card)}
 .vista{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 section{background:var(--card);border:1px solid var(--ln);border-radius:4px 14px 14px 4px;padding:20px 18px 20px 30px;min-width:0;position:relative;box-shadow:0 10px 24px -16px #5a421f}
 section::before{content:"";position:absolute;top:18px;bottom:18px;left:9px;width:9px;background:radial-gradient(circle,#9d85c9 3.5px,transparent 4px) 0 0/9px 24px repeat-y}
 input,select,button{font:inherit;color:inherit;border:1px solid var(--ln);border-radius:8px;padding:8px 10px;background:#fffdf8;min-width:0}
-input[data-d]{border-width:0 0 1px;border-radius:0;background:transparent;padding:7px 2px}
+input[data-d],input[data-c]{border-width:0 0 1px;border-radius:0;background:transparent;padding:7px 2px}
 input,select{width:100%}button{cursor:pointer;border-radius:999px}
 [data-l]:not(.on){background:#d6c7f0;border-color:#d6c7f0}
 button.on,button.p{background:#6f4a34;border-color:#6f4a34;color:#fff}
@@ -51,6 +51,30 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--ac)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:8px}
 .cols h3{margin:0;font:400 21px var(--f1);text-transform:uppercase;background:var(--sv);border-left:3px solid var(--oro);padding:4px 10px}
 .cols>div>small{display:block;padding:8px 2px;opacity:.7}
+#dia{width:auto;text-align:center}
+#fecha{margin-bottom:6px}
+textarea{font:inherit;color:inherit;width:100%;box-sizing:border-box;border:1px solid var(--ln);border-radius:8px;padding:8px 10px;background:#fffdf8}
+.acc{margin-top:18px}.ok{color:var(--ac);font-weight:600}
+.log{border-top:1px solid var(--ln);padding:12px 0}.log h3{margin:0 0 4px;font:400 21px var(--f1);text-transform:uppercase}.log p{margin:2px 0;overflow-wrap:anywhere}
+#pasos label{font:400 15px var(--f2);margin:0;overflow-wrap:anywhere}
+.mazo1{display:block;margin:18px auto;position:relative;width:170px;height:270px;border:0;background:none;padding:0}
+.mazo1 i{position:absolute;inset:0;border-radius:14px;border:6px solid var(--card);outline:1px solid var(--ac);background:#6f4a34;color:#d6c7f0;display:grid;place-items:center;font:400 54px var(--f1);font-style:normal;text-align:center;padding:8px}
+.mazo1 i:nth-child(1){transform:rotate(-4deg)}.mazo1 i:nth-child(2){transform:rotate(3deg)}
+.mazo1.mezcla{cursor:default}.mazo1.mezcla i{animation:mz .5s ease-in-out infinite}
+.mazo1.mezcla i:nth-child(2){animation-delay:-.17s}.mazo1.mezcla i:nth-child(3){animation-delay:-.34s;font-size:28px}
+@keyframes mz{0%,100%{transform:translateX(0) rotate(0)}30%{transform:translateX(-55px) rotate(-10deg)}70%{transform:translateX(55px) rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){.mazo1.mezcla i{animation:none}}
+.naipe img{width:100%;max-width:90px;justify-self:center;height:auto;border-radius:6px}
+.naipe{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:12px;align-items:center;text-align:center;border:2px solid var(--oro);border-radius:12px;padding:20px 14px;background:var(--sv)}
+.naipe h3{margin:0;font:400 clamp(24px,7vw,34px)/1.1 var(--f1);text-transform:uppercase}
+.naipe p{font-size:19px;line-height:1.4}
+.aplica{font:700 17px/1.3 var(--f2);margin:20px 0 6px}
+blockquote{margin:0;padding:12px 14px;background:var(--sv);border-radius:10px;font-size:18px}.cita{font-size:13px;margin:8px 0 0}
+[data-vista=carta] section::before{display:none}
+#carta ol{list-style:none;padding:0}#carta li{margin:6px 0;position:relative}
+#carta li::before{content:"";position:absolute;left:-21px;top:.45em;width:9px;height:9px;border-radius:50%;background:#9d85c9}
+#yeshua blockquote{position:relative}
+#yeshua blockquote::before{content:"";position:absolute;left:-21px;top:50%;margin-top:-23px;width:9px;height:46px;background:radial-gradient(circle,#9d85c9 4.5px,transparent 5px) 0 0/9px 23px repeat-y}
 #msg{background:var(--oro);border-radius:8px;padding:10px 14px}
 </style>
 </head>
@@ -59,8 +83,9 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--ac)}
 <header><div class="kicker" style="align-items:center"><span>Tu visión</span><svg aria-hidden="true" width="16" height="20" viewBox="0 0 24 30" fill="#9d85c9" style="flex:none"><polygon points="12.0,1.0 13.5,8.3 19.8,4.2 15.7,10.5 23.0,12.0 15.7,13.5 19.8,19.8 13.5,15.7 12.0,30.0 10.5,15.7 4.2,19.8 8.3,13.5 1.0,12.0 8.3,10.5 4.2,4.2 10.5,8.3"/></svg><span>Tu foco</span></div>
 <h1><span>enfócate en</span>La versión<br>de ti<span>que quieres ser</span></h1>
 <div id="fecha"></div>
-<div class="row centro"><button data-l="cb">Cruz Blanca</button><button data-l="cen">Cenlud</button><button data-l="bi">Blue Intelligence</button><button data-l="fi">Fifita</button></div></header>
-<nav aria-label="Secciones"><a href="#hoy">Hoy</a><a href="#clientes">Clientes</a><a href="#cierre">Cierre</a><a href="#metas">Metas</a></nav>
+<p style="margin:0 0 12px"><input id="dia" type="date" aria-label="Elegir día"> <button id="ahora" hidden>Volver a hoy</button></p>
+<div class="row centro"><button data-l="cb">Cruz Blanca</button><button data-l="cen">Cenlud</button><button data-l="bi">Blue Intelligence</button><button data-l="fi">Fifita</button><button data-l="per">Personal</button></div></header>
+<nav aria-label="Secciones"><a href="#hoy">Hoy</a><a href="#clientes">Clientes</a><a href="#cierre">Cierre</a><a href="#metas">Metas</a><a href="#pasos">Pasos</a><a href="#bitacora">Bitácora</a></nav>
 <div id="msg" role="status" hidden></div>
 <form id="login" hidden><section><h2>Entrar</h2><label for="mail">Correo</label><input id="mail" type="email" autocomplete="username" required><label for="clave">Clave</label><input id="clave" type="password" autocomplete="current-password" required><p><button class="p">Entrar</button></p></section></form>
 <div id="app" hidden>
@@ -79,10 +104,35 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--ac)}
 </div>
 <div class="vista" data-vista="cierre">
 <section><h2>Cierre del día</h2>
-<label for="a1">3 cosas nuevas que aprendí</label><input id="a1" data-d aria-label="Aprendizaje 1"><input id="a2" data-d aria-label="Aprendizaje 2"><input id="a3" data-d aria-label="Aprendizaje 3">
-<label for="m1">2 cosas por mejorar</label><input id="m1" data-d aria-label="Mejora 1"><input id="m2" data-d aria-label="Mejora 2">
-<label for="gracias">Hoy agradezco</label><input id="gracias" data-d>
-<label for="abro">Mañana me abro a mejorar</label><input id="abro" data-d></section>
+<label for="a1">3 cosas nuevas que aprendí</label><input id="a1" data-c aria-label="Aprendizaje 1"><input id="a2" data-c aria-label="Aprendizaje 2"><input id="a3" data-c aria-label="Aprendizaje 3">
+<label for="m1">2 cosas por mejorar</label><input id="m1" data-c aria-label="Mejora 1"><input id="m2" data-c aria-label="Mejora 2">
+<label for="gracias">Hoy agradezco</label><input id="gracias" data-c>
+<label for="abro">Mañana me abro a mejorar</label><input id="abro" data-c>
+<div class="row acc"><button class="p" id="gcierre">Guardar cierre</button><span class="ok" id="ecierre" role="status"></span></div></section>
+</div>
+<div class="vista" data-vista="avances">
+<section><h2>Avances con mi hija</h2>
+<label for="avtxt">Lo que avanzamos este día</label><textarea id="avtxt" rows="5" maxlength="1500"></textarea>
+<div class="row acc"><button class="p" id="gavance">Guardar avance</button><span class="ok" id="eavance" role="status"></span></div></section>
+</div>
+<div class="vista" data-vista="metasfi">
+<section><h2>Metas y objetivos 2027 con mi hija</h2>
+<label for="f0">Meta 1</label><textarea id="f0" data-f rows="2" maxlength="300"></textarea>
+<label for="f1">Meta 2</label><textarea id="f1" data-f rows="2" maxlength="300"></textarea>
+<label for="f2">Meta 3</label><textarea id="f2" data-f rows="2" maxlength="300"></textarea>
+<label for="f3">Meta 4</label><textarea id="f3" data-f rows="2" maxlength="300"></textarea>
+<div class="row acc"><button class="p" id="gmetasfi">Guardar metas</button><span class="ok" id="emetasfi" role="status"></span></div></section>
+</div>
+<div class="vista" data-vista="pasos">
+<section><h2>Pasos a realizar</h2><div id="pasos"></div>
+<form id="npaso" class="row"><input id="pn" required maxlength="140" placeholder="Nuevo paso, propósito o proyecto" aria-label="Nuevo paso" style="flex:1 1 200px;width:auto"><button class="p">Agregar</button></form></section>
+</div>
+<div class="vista" data-vista="carta">
+<section><h2>Mi carta del día</h2><div id="carta" role="status"></div></section>
+<section id="yeshua" hidden></section>
+</div>
+<div class="vista" data-vista="bitacora">
+<section><h2>Bitácora</h2><div id="log"></div></section>
 </div>
 <div class="vista" data-vista="metas">
 <section><h2>Mis metas</h2><div id="avance"></div>
@@ -100,7 +150,11 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const KPI=[['c','Contactos'],['q','Cotizaciones'],['v','Ventas']];
 const ETAPAS=[['contactar','Contactar'],['cotizar','Cotizar'],['concretar','Concretar'],['cerrado','Cerrado']];
-let linea='cb',hoy=iso(new Date()),db=null,dias={},leads=[],metas={},objs=[];
+let linea='cb',hoy=iso(new Date()),db=null,dias={},leads=[],metas={},objs=[],cargado=false,fifita={metas:[],pasos:[]};
+const CARTAS=[["El Loco","Algo nuevo te llama y no necesitas tenerlo todo resuelto.","Da un primer paso pequeño hoy","Prueba algo que no hayas hecho","Mira dónde pisas antes de saltar"],["El Mago","Ya tienes las herramientas para lo que quieres crear.","Elige una meta y actúa sobre ella","Anota los recursos con los que cuentas","Di en voz alta tu intención"],["La Sacerdotisa","Tu intuición sabe algo que todavía no tiene palabras.","Haz una pausa antes de responder","Escribe lo que sientes sin corregirlo","Observa más de lo que opinas"],["La Emperatriz","Lo que cuidas con cariño crece.","Date un momento de disfrute","Nutre un proyecto que quieras ver florecer","Sal a tomar aire o mira una planta"],["El Emperador","El orden te da libertad.","Define tres prioridades","Pon un límite claro y amable","Termina algo antes de abrir otra cosa"],["El Hierofante","Hay sabiduría en aprender de quien ya recorrió el camino.","Pide un consejo a alguien que respetes","Repasa lo básico de tu oficio","Honra un ritual que te ordene"],["Los Enamorados","Elige desde lo que de verdad valoras.","Nombra qué es importante antes de decidir","Ten una conversación sincera","Di que sí solo a lo que te representa"],["El Carro","Con foco avanzas, aunque haya fuerzas tirando para distintos lados.","Elige una sola dirección para hoy","Bloquea un rato sin distracciones","Celebra cada avance"],["La Fuerza","La calma puede más que la presión.","Respira antes de reaccionar","Háblate con paciencia","Haz con suavidad lo que te cuesta"],["El Ermitaño","Un rato a solas te muestra el camino.","Reserva quince minutos en silencio","Revisa qué aprendiste esta semana","Baja el ruido del celular"],["La Rueda de la Fortuna","Las cosas se mueven y puedes moverte con ellas.","Acepta un cambio sin pelearlo","Aprovecha la oportunidad que aparezca","Recuerda que las rachas pasan"],["La Justicia","Lo claro y honesto pone todo en equilibrio.","Revisa los hechos antes de opinar","Cumple algo que prometiste","Sé justa también contigo"],["El Colgado","Mirar desde otro ángulo destraba.","No fuerces una respuesta hoy","Pregúntate cómo lo vería otra persona","Suelta un control que no te sirve"],["La Muerte","Un ciclo se cierra para que entre algo nuevo.","Ordena y descarta lo que sobra","Despide un hábito que ya cumplió","Deja espacio antes de llenarlo"],["La Templanza","La mezcla justa vale más que el exceso.","Alterna trabajo y descanso","Busca un punto medio en un desacuerdo","Avanza a ritmo constante"],["El Diablo","Mira qué te tiene atada sin que lo notes.","Identifica una distracción y ponle horario","Pregúntate si es deseo o costumbre","Recupera una decisión que dejaste en piloto automático"],["La Torre","Lo que se mueve de golpe deja ver lo que era firme.","Ten un plan alternativo","No tomes decisiones en caliente","Rescata lo que sí se sostiene"],["La Estrella","Hay esperanza y vas por buen camino.","Escribe un deseo concreto","Comparte algo bueno con alguien","Cuídate con un gesto simple"],["La Luna","No todo está claro todavía y está bien.","Confirma antes de suponer","Anota tus sueños o inquietudes","Deja la decisión grande para mañana"],["El Sol","Es un día para mostrarte con alegría.","Haz visible tu trabajo","Agradece tres cosas","Busca un rato de juego"],["El Juicio","Es momento de responder a tu propio llamado.","Retoma algo que postergaste","Perdónate un error antiguo","Decide quién quieres ser en esta etapa"],["El Mundo","Completaste más de lo que reconoces.","Cierra un pendiente","Celebra un logro","Piensa cuál es tu próxima meta"],["As de Copas","Se abre un sentimiento nuevo.","Expresa cariño sin esperar ocasión","Recibe lo bueno sin minimizarlo","Parte el día con algo que te guste"],["Dos de Copas","Un vínculo se fortalece cuando hay ida y vuelta.","Escucha con atención","Propón un acuerdo","Agradece a alguien cercano"],["Tres de Copas","La alegría crece cuando se comparte.","Escribe a una amiga","Celebra un avance ajeno","Date un rato de risa"],["Cuatro de Copas","La desgana puede tapar una oportunidad.","Mira la opción que descartaste","Cambia de ambiente","Pregúntate qué te falta de verdad"],["Cinco de Copas","Duele lo perdido, pero algo queda en pie.","Nombra lo que sientes","Cuenta lo que todavía tienes","Pide compañía si la necesitas"],["Seis de Copas","Un recuerdo tierno te da una pista.","Recupera algo que te gustaba de niña","Ten un gesto sencillo con otro","Mira el pasado sin quedarte ahí"],["Siete de Copas","Muchas opciones lindas, pero no todas reales.","Elige una y aterrízala","Pide datos concretos","Distingue fantasía de plan"],["Ocho de Copas","Es válido dejar lo que ya no te llena.","Suelta una tarea sin sentido","Busca lo que sí te mueve","Avísalo con respeto"],["Nueve de Copas","Un deseo está cerca de cumplirse.","Disfruta lo logrado","Escribe tu próximo deseo","Date un premio pequeño"],["Diez de Copas","Hay plenitud en lo cotidiano.","Comparte una comida con calma","Agradece tu hogar","Di a alguien que lo quieres"],["Sota de Copas","Llega un mensaje o una idea sensible.","Sigue una corazonada creativa","Recibe la sorpresa con curiosidad","Escribe algo bonito"],["Caballo de Copas","Propones desde el corazón.","Invita o plantea tu idea","Cumple lo que ofrezcas","Une lo romántico con lo práctico"],["Reina de Copas","La empatía es tu fuerza.","Escucha sin resolver","Cuida tu energía","Haz caso a tu intuición"],["Rey de Copas","La madurez emocional calma las aguas.","Responde con serenidad","Acompaña sin controlar","Di lo que sientes con claridad"],["As de Espadas","Una verdad aparece con nitidez.","Escribe la idea en una frase","Di lo que piensas con respeto","Decide con datos"],["Dos de Espadas","Una decisión está en pausa.","Haz una lista de pros y contras","Pide la información que falta","Pon fecha para decidir"],["Tres de Espadas","Algo dolió y merece atención.","No te exijas estar bien de inmediato","Habla con alguien de confianza","Evita releer lo que hiere"],["Cuatro de Espadas","Descansar también es avanzar.","Toma una pausa real","Aplaza lo que no urge","Duerme a buena hora"],["Cinco de Espadas","Ganar una discusión puede salir caro.","Elige tus batallas","Cuida el tono","Ofrece una salida al otro"],["Seis de Espadas","Te mueves hacia aguas más tranquilas.","Deja atrás una queja repetida","Acepta ayuda","Avanza de a poco"],["Siete de Espadas","Conviene actuar con estrategia y transparencia.","Revisa los detalles antes de enviar","Resguarda tus datos","Sé honesta sobre tus intenciones"],["Ocho de Espadas","Parte del encierro está en la idea de que no se puede.","Cuestiona un pensamiento limitante","Haz una acción mínima","Pide otra mirada"],["Nueve de Espadas","La mente agranda las preocupaciones.","Escribe lo que te inquieta","Separa lo que puedes cambiar","Busca apoyo si pesa mucho"],["Diez de Espadas","Se toca fondo y desde ahí se empieza.","Da por cerrado lo terminado","Trátate con cuidado hoy","Planifica un nuevo comienzo"],["Sota de Espadas","La curiosidad te mantiene alerta.","Pregunta antes de asumir","Investiga un tema nuevo","Evita el rumor"],["Caballo de Espadas","Tienes impulso, que no te gane la prisa.","Actúa sobre lo decidido","Lee dos veces antes de responder","Deja hablar al otro"],["Reina de Espadas","La claridad también puede ser amable.","Pon un límite directo","Separa hecho de emoción","Confía en tu criterio"],["Rey de Espadas","Piensa con cabeza fría y justa.","Ordena tus argumentos","Explica tus razones","Consulta a quien sepa"],["As de Bastos","Se enciende una idea con energía.","Empieza hoy mismo una prueba","Anota el impulso creativo","Comparte tu entusiasmo"],["Dos de Bastos","Ya tienes una base, ahora mira más lejos.","Planifica el próximo mes","Compara dos caminos","Atrévete a salir de lo conocido"],["Tres de Bastos","Lo sembrado empieza a expandirse.","Haz seguimiento a lo enviado","Piensa en grande","Busca una alianza"],["Cuatro de Bastos","Hay motivo para celebrar.","Reconoce una meta cumplida","Reúne a tu gente","Haz de tu casa un lugar grato"],["Cinco de Bastos","El roce de ideas puede ser creativo.","No lo tomes personal","Propón reglas claras","Elige colaborar"],["Seis de Bastos","Tu esfuerzo se reconoce.","Cuenta tu logro","Agradece a quien ayudó","Sigue con humildad"],["Siete de Bastos","Defiende tu lugar con firmeza.","Sostén tu postura con calma","No te compares","Prioriza lo que quieres proteger"],["Ocho de Bastos","Todo se acelera.","Responde los pendientes","Aprovecha el impulso","Agrupa tareas cortas"],["Nueve de Bastos","Estás cansada, pero queda poco.","Haz una pausa y retoma","Protege tus límites","Recuerda lo que ya superaste"],["Diez de Bastos","Cargas más de lo necesario.","Delega o pide ayuda","Elimina una tarea","Di que no una vez"],["Sota de Bastos","Una noticia o ganas de explorar.","Prueba sin exigirte maestría","Haz preguntas","Sigue lo que te entusiasma"],["Caballo de Bastos","La pasión te pone en marcha.","Lánzate con un plan mínimo","Termina lo que empieces","Muévete un poco"],["Reina de Bastos","Tu seguridad contagia.","Muestra lo que sabes","Anima a alguien","Reserva tiempo para lo tuyo"],["Rey de Bastos","Lideras con visión.","Define el rumbo","Inspira con el ejemplo","Escucha antes de ordenar"],["As de Oros","Una oportunidad concreta toca la puerta.","Toma nota de la propuesta","Da un paso práctico","Cuida ese comienzo"],["Dos de Oros","Haces malabares entre varias cosas.","Usa una lista simple","Acomoda horarios con flexibilidad","Suelta una pelota si hace falta"],["Tres de Oros","El trabajo en equipo mejora el resultado.","Pide retroalimentación","Cuida los detalles","Reconoce el aporte ajeno"],["Cuatro de Oros","Cuidar lo tuyo está bien, sin cerrarte.","Ordena tus cuentas","Comparte algo que sepas","Revisa a qué te aferras"],["Cinco de Oros","Un tiempo apretado no define tu valor.","Pide apoyo","Mira los recursos disponibles","Resuelve lo urgente primero"],["Seis de Oros","Dar y recibir se equilibran.","Ofrece tu ayuda","Acepta la que te den","Acuerda condiciones claras"],["Siete de Oros","Lo que sembraste necesita tiempo.","Evalúa qué está funcionando","Ten paciencia","Ajusta antes de abandonar"],["Ocho de Oros","La práctica te hace experta.","Perfecciona una habilidad","Trabaja un bloque sin interrupciones","Mide tu avance"],["Nueve de Oros","Disfrutas lo construido con autonomía.","Date un gusto consciente","Reconoce tu independencia","Sigue cuidando tu base"],["Diez de Oros","Piensas en lo que perdura.","Planifica a largo plazo","Dedica tiempo a tu familia","Ordena documentos importantes"],["Sota de Oros","Aprender algo útil abre camino.","Estudia media hora","Fija una meta medible","Observa antes de invertir"],["Caballo de Oros","La constancia rinde.","Cumple tu rutina","Avanza una tarea pesada","Revisa sin apurarte"],["Reina de Oros","Lo práctico también es cariño.","Ordena tu espacio","Cuida tu cuerpo con algo simple","Administra tu tiempo"],["Rey de Oros","Construyes seguridad con criterio.","Decide pensando en el futuro","Comparte lo que sabes","Disfruta lo que ya lograste"]];
+const real=()=>iso(new Date());
+const CAMPOS=['a1','a2','a3','m1','m2','gracias','abro'];
+const fecha=f=>new Date(f+'T12:00').toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 try{linea=localStorage.getItem('linea')||'cb'}catch(e){}
 const dia=()=>dias[hoy]||(dias[hoy]={});
 const msg=t=>{$('msg').textContent=t;$('msg').hidden=!t};
@@ -115,7 +169,7 @@ function pintaHoy(){
     t.append(el('b','',val),el('div','',n),r);return t}));
 }
 function pintaAvance(){
-  const h=new Date(),lun=iso(new Date(h.getFullYear(),h.getMonth(),h.getDate()-(h.getDay()+6)%7));
+  const h=new Date(hoy+'T12:00'),lun=iso(new Date(h.getFullYear(),h.getMonth(),h.getDate()-(h.getDay()+6)%7));
   const out=[];
   [['sem','Semana',f=>f>=lun&&f<=hoy],['mes','Mes',f=>f.slice(0,7)===hoy.slice(0,7)]].forEach(([p,n,ok])=>{
     out.push(el('div','',n));
@@ -140,7 +194,7 @@ function pintaEmbudo(){
     if(!lista.length)c.append(el('small','','Nadie por ahora'));
     lista.forEach(x=>{
       const {id:key,...d}=x,f=el('div','lead'),info=el('span','',x.nombre);
-      info.append(el('small',x.proximo&&x.proximo<=hoy&&id!=='cerrado'?'vence':'',[x.fono,x.proximo&&'Próximo: '+x.proximo.split('-').reverse().join('/')].filter(Boolean).join(' · ')));
+      info.append(el('small',x.proximo&&x.proximo<=real()&&id!=='cerrado'?'vence':'',[x.fono,x.proximo&&'Próximo: '+x.proximo.split('-').reverse().join('/')].filter(Boolean).join(' · ')));
       const s=el('select');s.setAttribute('aria-label','Etapa de '+x.nombre);ETAPAS.forEach(([v,t])=>s.add(new Option(t,v,false,v===id)));
       s.onchange=()=>guardar('leads/'+key,{...d,etapa:s.value});
       const fe=el('input');fe.type='date';fe.value=x.proximo||'';fe.setAttribute('aria-label','Próximo contacto de '+x.nombre);fe.onchange=()=>guardar('leads/'+key,{...d,proximo:fe.value});
@@ -157,23 +211,121 @@ function pintaObj(){
     const q=el('button','','Quitar');q.onclick=()=>{objs.splice(i,1);guardar('config/personal',{items:objs});pintaObj()};
     r.append(l,q);return r}));
 }
+const guardaFi=()=>guardar('config/fifita',fifita);
+function pintaPasos(){
+  const lista=fifita.pasos;
+  if(!lista.length){$('pasos').replaceChildren(el('p','','Todavía no hay pasos. Agrega el primero.'));return}
+  $('pasos').replaceChildren(...lista.map((p,n)=>{
+    const r=el('div','lead'),l=el('label'),c=el('input');c.type='checkbox';c.checked=!!p.hecho;c.style.width='auto';
+    c.onchange=()=>{fifita.pasos=lista.map((x,j)=>j===n?{t:x.t,hecho:c.checked?real():''}:x);guardaFi();pinta()};
+    l.append(c,' '+p.t);
+    if(p.hecho)l.append(el('small','','Hecho el '+p.hecho.split('-').reverse().join('/')));
+    const q=el('button','','Quitar');q.onclick=()=>{if(q.textContent==='Quitar'){q.textContent='¿Seguro?';return}fifita.pasos=lista.filter((_,j)=>j!==n);guardaFi();pinta()};
+    r.append(l,q);return r}));
+}
+function pintaLog(){
+  const fi=linea==='fi',per=linea==='per',fechas=new Set(Object.keys(dias));
+  if(fi)fifita.pasos.forEach(p=>p.hecho&&fechas.add(p.hecho));
+  const out=[];
+  [...fechas].sort().reverse().forEach(f=>{
+    const d=dias[f]||{},b=el('div','log'),lineas=[];
+    if(per){
+      const c=CARTAS[d.carta];if(c)lineas.push('Carta: '+c[0]+'. '+c[1]);
+    }else if(fi){
+      if(d.fi_avance)lineas.push('Avance: '+d.fi_avance);
+      fifita.pasos.filter(p=>p.hecho===f).forEach(p=>lineas.push('✓ '+p.t));
+    }else{
+      const k=d[linea]||{},c=(d.cierre||{})[linea]||{};
+      if(KPI.some(([x])=>k[x]))lineas.push(KPI.map(([x,n])=>n+': '+(k[x]||0)).join(' · '));
+      const junta=(t,ids)=>{const v=ids.map(i=>c[i]).filter(Boolean);if(v.length)lineas.push(t+': '+v.join(' · '))};
+      junta('Aprendí',['a1','a2','a3']);junta('Por mejorar',['m1','m2']);junta('Agradezco',['gracias']);junta('Mañana me abro a',['abro']);
+      if(c.metas)[['sem','Metas de la semana'],['mes','Metas del mes']].forEach(([p,n])=>{const m=c.metas[p]||{},av=(c.avance||{})[p]||{};const t=KPI.filter(([x])=>m[x]).map(([x,nk])=>nk+' '+(av[x]||0)+' de '+m[x]);if(t.length)lineas.push(n+': '+t.join(' · '))});
+    }
+    if(!lineas.length)return;
+    b.append(el('h3','',fecha(f)),...lineas.map(t=>el('p','',t)));
+    const v=el('button','','Abrir este día');v.onclick=()=>{hoy=f;location.hash=fi||per?'#hoy':'#cierre';pinta()};
+    if(f<=real())b.append(v);out.push(b)});
+  if(!out.length)out.push(el('p','','Aún no hay nada guardado aquí.'));
+  $('log').replaceChildren(...out);
+}
+function avanceDe(){
+  const h=new Date(hoy+'T12:00'),lun=iso(new Date(h.getFullYear(),h.getMonth(),h.getDate()-(h.getDay()+6)%7));
+  const suma=ok=>Object.fromEntries(KPI.map(([k])=>[k,Object.keys(dias).filter(ok).reduce((a,f)=>a+((dias[f][linea]||{})[k]||0),0)]));
+  return{sem:suma(f=>f>=lun&&f<=hoy),mes:suma(f=>f.slice(0,7)===hoy.slice(0,7)&&f<=hoy)};
+}
+function ponCierre(extra){
+  const x=dia(),ci={...(x.cierre||{})},c={...ci[linea],...extra};
+  document.querySelectorAll('[data-c]').forEach(i=>c[i.id]=i.value);
+  ci[linea]=c;x.cierre=ci;return guardar('dias/'+hoy,x);
+}
+const azar=()=>crypto.getRandomValues(new Uint32Array(1))[0]%CARTAS.length;
+let barajando=false;
+// Palabras de Jesús, Reina-Valera 1909 (dominio público), en el orden de CARTAS
+const VERSOS=[["De cierto os digo, que si no os volviereis, y fuereis como niños, no entraréis en el reino de los cielos.","Mateo 18:3"],["Si tuviereis fe como un grano de mostaza, diréis á este monte: Pásate de aquí allá: y se pasará: y nada os será imposible.","Mateo 17:20"],["El reino de Dios entre vosotros está.","Lucas 17:21"],["Yo soy la vid, vosotros los pámpanos: el que está en mí, y yo en él, éste lleva mucho fruto; porque sin mí nada podéis hacer.","Juan 15:5"],["Cualquiera, pues, que me oye estas palabras, y las hace, le compararé á un hombre prudente, que edificó su casa sobre la peña.","Mateo 7:24"],["No penséis que he venido para abrogar la ley ó los profetas: no he venido para abrogar, sino á cumplir.","Mateo 5:17"],["Porque donde estuviere vuestro tesoro, allí estará vuestro corazón.","Mateo 6:21"],["Ninguno que poniendo su mano al arado mira atrás, es apto para el reino de Dios.","Lucas 9:62"],["Llevad mi yugo sobre vosotros, y aprended de mí, que soy manso y humilde de corazón; y hallaréis descanso para vuestras almas.","Mateo 11:29"],["Mas tú, cuando oras, éntrate en tu cámara, y cerrada tu puerta, ora á tu Padre que está en secreto; y tu Padre que ve en secreto, te recompensará en público.","Mateo 6:6"],["Así que, no os congojéis por el día de mañana; que el día de mañana traerá su fatiga: basta al día su afán.","Mateo 6:34"],["Así que, todas las cosas que quisierais que los hombres hiciesen con vosotros, así también haced vosotros con ellos; porque esta es la ley y los profetas.","Mateo 7:12"],["Porque cualquiera que quisiere salvar su vida, la perderá, y cualquiera que perdiere su vida por causa de mí, la hallará.","Mateo 16:25"],["De cierto, de cierto os digo, que si el grano de trigo no cae en la tierra y muere, él solo queda; mas si muriere, mucho fruto lleva.","Juan 12:24"],["Venid á mí todos los que estáis trabajados y cargados, que yo os haré descansar.","Mateo 11:28"],["Velad y orad, para que no entréis en tentación: el espíritu á la verdad está presto, mas la carne enferma.","Mateo 26:41"],["Y descendió lluvia, y vinieron ríos, y soplaron vientos, y combatieron aquella casa; y no cayó: porque estaba fundada sobre la peña.","Mateo 7:25"],["Vosotros sois la luz del mundo: una ciudad asentada sobre un monte no se puede esconder.","Mateo 5:14"],["Yo soy la luz del mundo: el que me sigue, no andará en tinieblas, mas tendrá la lumbre de la vida.","Juan 8:12"],["Yo soy la resurrección y la vida: el que cree en mí, aunque esté muerto, vivirá.","Juan 11:25"],["De cierto, de cierto os digo: Vendrá hora, y ahora es, cuando los muertos oirán la voz del Hijo de Dios: y los que oyeren vivirán.","Juan 5:25"],["Yo te he glorificado en la tierra: he acabado la obra que me diste que hiciese.","Juan 17:4"],["El que cree en mí, como dice la Escritura, ríos de agua viva correrán de su vientre.","Juan 7:38"],["Porque donde están dos ó tres congregados en mi nombre, allí estoy en medio de ellos.","Mateo 18:20"],["Estas cosas os he hablado, para que mi gozo esté en vosotros, y vuestro gozo sea cumplido.","Juan 15:11"],["La vida más es que la comida, y el cuerpo que el vestido.","Lucas 12:23"],["Bienaventurados los que lloran: porque ellos recibirán consolación.","Mateo 5:4"],["Dejad á los niños, y no les impidáis de venir á mí; porque de los tales es el reino de los cielos.","Mateo 19:14"],["La lámpara del cuerpo es el ojo: así que, si tu ojo fuere sincero, todo tu cuerpo será luminoso.","Mateo 6:22"],["Si alguno quiere venir en pos de mí, niéguese á sí mismo, y tome su cruz cada día, y sígame.","Lucas 9:23"],["Pedid, y se os dará; buscad, y hallaréis; llamad, y se os abrirá.","Mateo 7:7"],["Este es mi mandamiento: Que os améis los unos á los otros, como yo os he amado.","Juan 15:12"],["El que tiene oídos para oir, oiga.","Mateo 11:15"],["He aquí, yo os envío como á ovejas en medio de lobos: sed pues prudentes como serpientes, y sencillos como palomas.","Mateo 10:16"],["Bienaventurados los misericordiosos: porque ellos alcanzarán misericordia.","Mateo 5:7"],["La paz os dejo, mi paz os doy: no como el mundo la da, yo os la doy. No se turbe vuestro corazón, ni tenga miedo.","Juan 14:27"],["Y conoceréis la verdad, y la verdad os libertará.","Juan 8:32"],["Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.","Mateo 6:33"],["Mas yo os digo: Amad á vuestros enemigos, bendecid á los que os maldicen, haced bien á los que os aborrecen, y orad por los que os ultrajan y os persiguen.","Mateo 5:44"],["Venid vosotros aparte al lugar desierto, y reposad un poco.","Marcos 6:31"],["Bienaventurados los pacificadores: porque ellos serán llamados hijos de Dios.","Mateo 5:9"],["Pasemos de la otra parte.","Marcos 4:35"],["Porque nada hay encubierto, que no haya de ser descubierto; ni oculto, que no haya de ser sabido.","Lucas 12:2"],["Si puedes creer, al que cree todo es posible.","Marcos 9:23"],["Mas ¿quién de vosotros podrá, congojándose, añadir á su estatura un codo?","Mateo 6:27"],["Ni echan vino nuevo en cueros viejos: de otra manera los cueros se rompen, y el vino se derrama, y se pierden los cueros; mas echan el vino nuevo en cueros nuevos, y lo uno y lo otro se conserva juntamente.","Mateo 9:17"],["Así que, no los temáis; porque nada hay encubierto, que no haya de ser manifestado; ni oculto, que no haya de saberse.","Mateo 10:26"],["Mas sea vuestro hablar: Sí, sí; No, no; porque lo que es más de esto, de mal procede.","Mateo 5:37"],["No juzguéis según lo que parece, mas juzgad justo juicio.","Juan 7:24"],["Porque ¿cuál de vosotros, queriendo edificar una torre, no cuenta primero sentado los gastos, si tiene lo que necesita para acabarla?","Lucas 14:28"],["Fuego vine á meter en la tierra: ¿y qué quiero, si ya está encendido?","Lucas 12:49"],["Tira á alta mar, y echad vuestras redes para pescar.","Lucas 5:4"],["El cual á la verdad es la más pequeña de todas las simientes; mas cuando ha crecido, es la mayor de las hortalizas, y se hace árbol, que vienen las aves del cielo y hacen nidos en sus ramas.","Mateo 13:32"],["Dadme el parabién, porque he hallado mi oveja que se había perdido.","Lucas 15:6"],["Buena es la sal; mas si la sal fuere desabrida, ¿con qué la adobaréis? Tened en vosotros mismos sal; y tened paz los unos con los otros.","Marcos 9:50"],["Bien, buen siervo y fiel; sobre poco has sido fiel, sobre mucho te pondré: entra en el gozo de tu señor.","Mateo 25:21"],["En vuestra paciencia poseeréis vuestras almas.","Lucas 21:19"],["Estén ceñidos vuestros lomos, y vuestras antorchas encendidas.","Lucas 12:35"],["Mas el que perseverare hasta el fin, éste será salvo.","Mateo 24:13"],["Porque mi yugo es fácil, y ligera mi carga.","Mateo 11:30"],["Porque cualquiera que pide, recibe; y el que busca, halla; y al que llama, se abrirá.","Mateo 7:8"],["La mies á la verdad es mucha, mas los obreros pocos; por tanto, rogad al Señor de la mies que envíe obreros á su mies.","Lucas 10:2"],["Así alumbre vuestra luz delante de los hombres, para que vean vuestras obras buenas, y glorifiquen á vuestro Padre que está en los cielos.","Mateo 5:16"],["Mas no será así entre vosotros: antes cualquiera que quisiere hacerse grande entre vosotros, será vuestro servidor.","Marcos 10:43"],["Además, el reino de los cielos es semejante al tesoro escondido en el campo; el cual hallado, el hombre lo encubre, y de gozo de ello va, y vende todo lo que tiene, y compra aquel campo.","Mateo 13:44"],["Porque donde está vuestro tesoro, allí también estará vuestro corazón.","Lucas 12:34"],["Otra vez os digo, que si dos de vosotros se convinieren en la tierra, de toda cosa que pidieren, les será hecho por mi Padre que está en los cielos.","Mateo 18:19"],["Mirad, y guardaos de toda avaricia; porque la vida del hombre no consiste en la abundancia de los bienes que posee.","Lucas 12:15"],["Mirad las aves del cielo, que no siembran, ni siegan, ni allegan en alfolíes; y vuestro Padre celestial las alimenta. ¿No sois vosotros mucho mejores que ellas?","Mateo 6:26"],["Dad, y se os dará; medida buena, apretada, remecida, y rebosando darán en vuestro seno: porque con la misma medida que midiereis, os será vuelto á medir.","Lucas 6:38"],["Porque de suyo fructifica la tierra, primero hierba, luego espiga, después grano lleno en la espiga.","Marcos 4:28"],["El que es fiel en lo muy poco, también en lo más es fiel: y el que en lo muy poco es injusto, también en lo más es injusto.","Lucas 16:10"],["Mas os digo, que ni aun Salomón con toda su gloria fué vestido así como uno de ellos.","Mateo 6:29"],["Así, todo buen árbol lleva buenos frutos; mas el árbol maleado lleva malos frutos.","Mateo 7:17"],["Mas la que en buena tierra, éstos son los que con corazón bueno y recto retienen la palabra oída, y llevan fruto en paciencia.","Lucas 8:15"],["Bien, buen siervo y fiel; sobre poco has sido fiel, sobre mucho te pondré: entra en el gozo de tu señor.","Mateo 25:23"],["Y cualquiera que diere á uno de estos pequeñitos un vaso de agua fría solamente, en nombre de discípulo, de cierto os digo, que no perderá su recompensa.","Mateo 10:42"],["Semejante es al hombre que edifica una casa, el cual cavó y ahondó, y puso el fundamento sobre la peña; y cuando vino una avenida, el río dió con ímpetu en aquella casa, mas no la pudo menear: porque estaba fundada sobre la peña.","Lucas 6:48"]];
+function barajar(btn,aviso){
+  if(barajando)return;barajando=true;
+  const d=hoy,n=azar(),cara=btn.lastChild;
+  btn.classList.add('mezcla');btn.disabled=true;aviso.textContent='Barajando…';
+  const t=setInterval(()=>cara.textContent=CARTAS[azar()][0],160);
+  setTimeout(async()=>{clearInterval(t);barajando=false;const x=dias[d]||(dias[d]={});x.carta=n;pintaCarta();if(await guardar('dias/'+d,x))pintaLog()},4000);
+}
+function pintaCarta(){
+  if(barajando)return;
+  $('yeshua').hidden=true;
+  const n=dia().carta,c=CARTAS[n];
+  if(c){
+    const t=el('div','naipe');const im=el('img');im.src='img/'+String(n).padStart(2,'0')+'.jpg';im.alt='Carta Rider-Waite: '+c[0];im.width=300;im.height=527;
+    const tx=el('div');tx.append(el('h3','',c[0]),el('p','',c[1]));t.append(tx,im);
+    const ol=el('ol');ol.append(...c.slice(2).map(x=>el('li','',x)));
+    const [verso,cita]=VERSOS[n],q=el('blockquote','','«'+verso+'»');
+    $('carta').replaceChildren(t,el('h3','aplica','Cómo aplicarla en el día'),ol);
+    $('yeshua').replaceChildren(el('h2','','Mensaje de Yeshua'),q,el('p','cita',cita+' (Reina-Valera 1909). Lo dijo Yeshua (Jesús).'));$('yeshua').hidden=false;return}
+  if(hoy!==real()){$('carta').replaceChildren(el('p','','Ese día no sacaste carta.'));return}
+  if(!cargado){$('carta').replaceChildren(el('p','','Cargando tu carta…'));return}
+  const m=el('button','mazo1'),aviso=el('p','','Respira, piensa en tu día y toca la carta.');aviso.style.textAlign='center';
+  m.setAttribute('aria-label','Barajar y sacar mi carta');m.append(el('i'),el('i'),el('i','','✦'));m.onclick=()=>barajar(m,aviso);
+  $('carta').replaceChildren(aviso,m);
+}
 function pinta(){
-  $('fecha').textContent=new Date().toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});
+  $('fecha').textContent=fecha(hoy);$('dia').value=hoy;$('dia').max=real();$('ahora').hidden=hoy===real();
+  const ci=(dia().cierre||{})[linea]||{};
+  document.querySelectorAll('[data-c]').forEach(i=>{if(i!==document.activeElement)i.value=ci[i.id]||''});
+  $('ecierre').textContent=ci.guardado?'Cierre guardado ✓':'';
+  if($('avtxt')!==document.activeElement)$('avtxt').value=dia().fi_avance||'';
+  document.querySelectorAll('[data-f]').forEach((i,n)=>{if(i!==document.activeElement)i.value=fifita.metas[n]||''});
+  pintaPasos();pintaCarta();pintaLog();ver();
   document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===linea));
   document.querySelectorAll('[data-d]').forEach(i=>{if(i!==document.activeElement)i.value=dia()[i.id]||''});
   pintaHoy();pintaAvance();pintaEmbudo();pintaObj();
 }
-document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{linea=b.dataset.l;try{localStorage.setItem('linea',linea)}catch(e){}pinta()});
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{linea=b.dataset.l;try{localStorage.setItem('linea',linea)}catch(e){}limpia();pinta()});
 document.querySelectorAll('[data-d]').forEach(i=>i.onchange=()=>{const x=dia();x[i.id]=i.value;guardar('dias/'+hoy,x)});
+document.querySelectorAll('[data-c]').forEach(i=>i.onchange=()=>ponCierre());
+$('gcierre').onclick=async()=>{const ok=await ponCierre({guardado:new Date().toISOString(),metas:JSON.parse(JSON.stringify(metas[linea]||{})),avance:avanceDe()});if(ok){$('ecierre').textContent='Cierre guardado ✓';pintaLog()}};
+const ponAvance=()=>{const x=dia();x.fi_avance=$('avtxt').value;return guardar('dias/'+hoy,x)};
+$('avtxt').onchange=ponAvance;
+$('gavance').onclick=async()=>{if(await ponAvance()){$('eavance').textContent='Avance guardado ✓';pintaLog()}};
+const ponMetasFi=()=>{fifita.metas=[...document.querySelectorAll('[data-f]')].map(i=>i.value);return guardaFi()};
+document.querySelectorAll('[data-f]').forEach(i=>i.onchange=ponMetasFi);
+$('gmetasfi').onclick=async()=>{if(await ponMetasFi())$('emetasfi').textContent='Metas guardadas ✓'};
+$('npaso').onsubmit=e=>{e.preventDefault();const t=$('pn').value.trim();if(!t)return;fifita.pasos=[...fifita.pasos,{t,hecho:''}];guardaFi();$('npaso').reset();pinta()};
+$('dia').onchange=()=>{const v=$('dia').value;if(v&&v<=real()){hoy=v;limpia();pinta()}};
+$('ahora').onclick=()=>{hoy=real();limpia();pinta()};
+function limpia(){['eavance','emetasfi','ecierre'].forEach(i=>$(i).textContent='')}
 $('nuevo').onsubmit=async e=>{e.preventDefault();const ok=await guardar('leads/'+crypto.randomUUID(),{nombre:$('n').value.trim(),fono:$('t').value.trim(),proximo:$('f').value,nota:$('obsn').value.trim(),linea,etapa:'contactar'});if(ok)$('nuevo').reset()};
 $('nobj').onsubmit=e=>{e.preventDefault();objs.push({t:$('o').value.trim(),hecho:false});guardar('config/personal',{items:objs});$('nobj').reset();pintaObj()};
 function ver(){
-  const n=['clientes','cierre','metas'].find(v=>location.hash==='#'+v)||'hoy';
-  document.querySelectorAll('[data-vista]').forEach(d=>d.hidden=d.dataset.vista!==n);
-  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const fi=linea==='fi';
+  const per=linea==='per';
+  const tabs=per?{hoy:'Mi carta',bitacora:'Bitácora'}:fi?{hoy:'Avances',metas:'Metas 2027',pasos:'Pasos',bitacora:'Bitácora'}:{hoy:'Hoy',clientes:'Clientes',cierre:'Cierre',metas:'Metas',bitacora:'Bitácora'};
+  const h=location.hash.slice(1),n=tabs[h]?h:'hoy';
+  const vista=per?(n==='hoy'?'carta':n):fi?({hoy:'avances',metas:'metasfi'}[n]||n):n;
+  document.querySelectorAll('[data-vista]').forEach(d=>d.hidden=d.dataset.vista!==vista);
+  document.querySelectorAll('nav a').forEach(a=>{const k=a.hash.slice(1);a.hidden=!tabs[k];if(tabs[k])a.textContent=tabs[k];k===n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
 }
-addEventListener('hashchange',ver);ver();
-setInterval(()=>{const h=iso(new Date());if(h!==hoy){document.activeElement.blur();hoy=h;pinta()}},60000);
+addEventListener('hashchange',ver);
+let ultimo=real();
+setInterval(()=>{const h=real();if(h!==ultimo){document.activeElement.blur();if(hoy===ultimo)hoy=h;ultimo=h;pinta()}},60000);
 pinta();
 const sb=window.supabase.createClient('https://ztolkvtzlrinoesiosqq.supabase.co','sb_publishable_Eg4OK0HX4OuwNjnez-moDg_HeD0yS6a');
 const oyentes={},ver_=r=>r.error?Promise.reject(r.error):r.data;
@@ -193,9 +345,9 @@ function entrar(sesion){
   if(!sesion){if(dentro)location.reload();return}
   if(dentro)return;dentro=true;db=base;msg('');
   const mal=()=>msg('No se pudieron leer tus datos. Recarga la página.');
-  db.collection('dias').onSnapshot(s=>{dias={};s.docs.forEach(d=>dias[d.id]={...d.data()});pinta()},mal);
+  db.collection('dias').onSnapshot(s=>{dias={};s.docs.forEach(d=>dias[d.id]={...d.data()});cargado=true;pinta()},mal);
   db.collection('leads').onSnapshot(s=>{leads=s.docs.map(d=>({...d.data(),id:d.id}));pintaEmbudo()},mal);
-  db.collection('config').onSnapshot(s=>{s.docs.forEach(d=>{if(d.id==='metas')metas=d.data();if(d.id==='personal')objs=(d.data().items||[]).map(o=>({...o}))});pinta()},mal);
+  db.collection('config').onSnapshot(s=>{s.docs.forEach(d=>{if(d.id==='metas')metas=JSON.parse(JSON.stringify(d.data()));if(d.id==='fifita'){const x=d.data();fifita={metas:[...(x.metas||[])],pasos:(x.pasos||[]).map(p=>({...p}))}}if(d.id==='personal')objs=(d.data().items||[]).map(o=>({...o}))});pinta()},mal);
   // al volver a la app, trae lo anotado en otro dispositivo
   addEventListener('focus',()=>['dias','leads','config'].forEach(c=>leer(c).catch(mal)));
 }
