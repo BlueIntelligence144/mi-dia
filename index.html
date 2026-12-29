@@ -57,7 +57,7 @@ textarea{font:inherit;color:inherit;width:100%;box-sizing:border-box;border:1px 
 .acc{margin-top:18px}.ok{color:var(--ac);font-weight:600}
 .log{border-top:1px solid var(--ln);padding:12px 0}.log h3{margin:0 0 4px;font:400 21px var(--f1);text-transform:uppercase}.log p{margin:2px 0;overflow-wrap:anywhere}
 #pasos label{font:400 15px var(--f2);margin:0;overflow-wrap:anywhere}
-.mazo1{display:block;margin:18px auto;position:relative;width:170px;height:270px;border:0;background:none;padding:0}
+.mazo1{display:block;margin:14px auto;position:relative;width:min(100%,140px);height:220px;border:0;background:none;padding:0}
 .mazo1 i{position:absolute;inset:0;border-radius:14px;border:6px solid var(--card);outline:1px solid var(--ac);background:#6f4a34;color:#d6c7f0;display:grid;place-items:center;font:400 54px var(--f1);font-style:normal;text-align:center;padding:8px}
 .mazo1 i:nth-child(1){transform:rotate(-4deg)}.mazo1 i:nth-child(2){transform:rotate(3deg)}
 .mazo1.mezcla{cursor:default}.mazo1.mezcla i{animation:mz .5s ease-in-out infinite}
@@ -75,6 +75,12 @@ blockquote{margin:0;padding:12px 14px;background:var(--sv);border-radius:10px;fo
 #carta li::before{content:"";position:absolute;left:-21px;top:.45em;width:9px;height:9px;border-radius:50%;background:#9d85c9}
 #yeshua blockquote{position:relative}
 #yeshua blockquote::before{content:"";position:absolute;left:-21px;top:50%;margin-top:-23px;width:9px;height:46px;background:radial-gradient(circle,#9d85c9 4.5px,transparent 5px) 0 0/9px 23px repeat-y}
+#mazos{display:flex;gap:18px;justify-content:center}#mazos>div{flex:0 1 160px;min-width:0}#mazos>div:empty{display:none}
+.pila{text-align:center}.pila p{margin:8px 0;overflow-wrap:anywhere}
+.mazo1 i:nth-child(3){overflow-wrap:anywhere}.mazo1.mezcla i:nth-child(3){font-size:20px}
+.flor{text-align:center;border:2px solid var(--oro);border-radius:12px;padding:18px 14px;background:var(--sv)}
+.flor svg{display:block;width:100%;max-width:220px;height:auto;margin:0 auto 10px;background:radial-gradient(circle,#fffdf9 55%,transparent 72%)}
+.flor h3{margin:0;font:400 clamp(24px,7vw,34px)/1.1 var(--f1);text-transform:uppercase}.flor p{font-size:19px;line-height:1.4;margin:8px 0 0}
 #msg{background:var(--oro);border-radius:8px;padding:10px 14px}
 </style>
 </head>
@@ -128,7 +134,7 @@ blockquote{margin:0;padding:12px 14px;background:var(--sv);border-radius:10px;fo
 <form id="npaso" class="row"><input id="pn" required maxlength="140" placeholder="Nuevo paso, propósito o proyecto" aria-label="Nuevo paso" style="flex:1 1 200px;width:auto"><button class="p">Agregar</button></form></section>
 </div>
 <div class="vista" data-vista="carta">
-<section><h2>Mi carta del día</h2><div id="carta" role="status"></div></section>
+<section><h2>Mi carta del día</h2><div id="mazos"><div id="mazoTarot"></div><div id="mazoFlor"></div></div><div id="carta" role="status"></div><div id="flor" role="status"></div></section>
 <section id="yeshua" hidden></section>
 </div>
 <div class="vista" data-vista="bitacora">
@@ -231,6 +237,7 @@ function pintaLog(){
     const d=dias[f]||{},b=el('div','log'),lineas=[];
     if(per){
       const c=CARTAS[d.carta];if(c)lineas.push('Carta: '+c[0]+'. '+c[1]);
+      const fl=FLORES[d.flor];if(fl)lineas.push('Flor: '+fl[0]+'. '+fl[1]);
     }else if(fi){
       if(d.fi_avance)lineas.push('Avance: '+d.fi_avance);
       fifita.pasos.filter(p=>p.hecho===f).forEach(p=>lineas.push('✓ '+p.t));
@@ -262,15 +269,85 @@ const azar=()=>crypto.getRandomValues(new Uint32Array(1))[0]%CARTAS.length;
 let barajando=false;
 // Palabras de Jesús, Reina-Valera 1909 (dominio público), en el orden de CARTAS
 const VERSOS=[["De cierto os digo, que si no os volviereis, y fuereis como niños, no entraréis en el reino de los cielos.","Mateo 18:3"],["Si tuviereis fe como un grano de mostaza, diréis á este monte: Pásate de aquí allá: y se pasará: y nada os será imposible.","Mateo 17:20"],["El reino de Dios entre vosotros está.","Lucas 17:21"],["Yo soy la vid, vosotros los pámpanos: el que está en mí, y yo en él, éste lleva mucho fruto; porque sin mí nada podéis hacer.","Juan 15:5"],["Cualquiera, pues, que me oye estas palabras, y las hace, le compararé á un hombre prudente, que edificó su casa sobre la peña.","Mateo 7:24"],["No penséis que he venido para abrogar la ley ó los profetas: no he venido para abrogar, sino á cumplir.","Mateo 5:17"],["Porque donde estuviere vuestro tesoro, allí estará vuestro corazón.","Mateo 6:21"],["Ninguno que poniendo su mano al arado mira atrás, es apto para el reino de Dios.","Lucas 9:62"],["Llevad mi yugo sobre vosotros, y aprended de mí, que soy manso y humilde de corazón; y hallaréis descanso para vuestras almas.","Mateo 11:29"],["Mas tú, cuando oras, éntrate en tu cámara, y cerrada tu puerta, ora á tu Padre que está en secreto; y tu Padre que ve en secreto, te recompensará en público.","Mateo 6:6"],["Así que, no os congojéis por el día de mañana; que el día de mañana traerá su fatiga: basta al día su afán.","Mateo 6:34"],["Así que, todas las cosas que quisierais que los hombres hiciesen con vosotros, así también haced vosotros con ellos; porque esta es la ley y los profetas.","Mateo 7:12"],["Porque cualquiera que quisiere salvar su vida, la perderá, y cualquiera que perdiere su vida por causa de mí, la hallará.","Mateo 16:25"],["De cierto, de cierto os digo, que si el grano de trigo no cae en la tierra y muere, él solo queda; mas si muriere, mucho fruto lleva.","Juan 12:24"],["Venid á mí todos los que estáis trabajados y cargados, que yo os haré descansar.","Mateo 11:28"],["Velad y orad, para que no entréis en tentación: el espíritu á la verdad está presto, mas la carne enferma.","Mateo 26:41"],["Y descendió lluvia, y vinieron ríos, y soplaron vientos, y combatieron aquella casa; y no cayó: porque estaba fundada sobre la peña.","Mateo 7:25"],["Vosotros sois la luz del mundo: una ciudad asentada sobre un monte no se puede esconder.","Mateo 5:14"],["Yo soy la luz del mundo: el que me sigue, no andará en tinieblas, mas tendrá la lumbre de la vida.","Juan 8:12"],["Yo soy la resurrección y la vida: el que cree en mí, aunque esté muerto, vivirá.","Juan 11:25"],["De cierto, de cierto os digo: Vendrá hora, y ahora es, cuando los muertos oirán la voz del Hijo de Dios: y los que oyeren vivirán.","Juan 5:25"],["Yo te he glorificado en la tierra: he acabado la obra que me diste que hiciese.","Juan 17:4"],["El que cree en mí, como dice la Escritura, ríos de agua viva correrán de su vientre.","Juan 7:38"],["Porque donde están dos ó tres congregados en mi nombre, allí estoy en medio de ellos.","Mateo 18:20"],["Estas cosas os he hablado, para que mi gozo esté en vosotros, y vuestro gozo sea cumplido.","Juan 15:11"],["La vida más es que la comida, y el cuerpo que el vestido.","Lucas 12:23"],["Bienaventurados los que lloran: porque ellos recibirán consolación.","Mateo 5:4"],["Dejad á los niños, y no les impidáis de venir á mí; porque de los tales es el reino de los cielos.","Mateo 19:14"],["La lámpara del cuerpo es el ojo: así que, si tu ojo fuere sincero, todo tu cuerpo será luminoso.","Mateo 6:22"],["Si alguno quiere venir en pos de mí, niéguese á sí mismo, y tome su cruz cada día, y sígame.","Lucas 9:23"],["Pedid, y se os dará; buscad, y hallaréis; llamad, y se os abrirá.","Mateo 7:7"],["Este es mi mandamiento: Que os améis los unos á los otros, como yo os he amado.","Juan 15:12"],["El que tiene oídos para oir, oiga.","Mateo 11:15"],["He aquí, yo os envío como á ovejas en medio de lobos: sed pues prudentes como serpientes, y sencillos como palomas.","Mateo 10:16"],["Bienaventurados los misericordiosos: porque ellos alcanzarán misericordia.","Mateo 5:7"],["La paz os dejo, mi paz os doy: no como el mundo la da, yo os la doy. No se turbe vuestro corazón, ni tenga miedo.","Juan 14:27"],["Y conoceréis la verdad, y la verdad os libertará.","Juan 8:32"],["Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.","Mateo 6:33"],["Mas yo os digo: Amad á vuestros enemigos, bendecid á los que os maldicen, haced bien á los que os aborrecen, y orad por los que os ultrajan y os persiguen.","Mateo 5:44"],["Venid vosotros aparte al lugar desierto, y reposad un poco.","Marcos 6:31"],["Bienaventurados los pacificadores: porque ellos serán llamados hijos de Dios.","Mateo 5:9"],["Pasemos de la otra parte.","Marcos 4:35"],["Porque nada hay encubierto, que no haya de ser descubierto; ni oculto, que no haya de ser sabido.","Lucas 12:2"],["Si puedes creer, al que cree todo es posible.","Marcos 9:23"],["Mas ¿quién de vosotros podrá, congojándose, añadir á su estatura un codo?","Mateo 6:27"],["Ni echan vino nuevo en cueros viejos: de otra manera los cueros se rompen, y el vino se derrama, y se pierden los cueros; mas echan el vino nuevo en cueros nuevos, y lo uno y lo otro se conserva juntamente.","Mateo 9:17"],["Así que, no los temáis; porque nada hay encubierto, que no haya de ser manifestado; ni oculto, que no haya de saberse.","Mateo 10:26"],["Mas sea vuestro hablar: Sí, sí; No, no; porque lo que es más de esto, de mal procede.","Mateo 5:37"],["No juzguéis según lo que parece, mas juzgad justo juicio.","Juan 7:24"],["Porque ¿cuál de vosotros, queriendo edificar una torre, no cuenta primero sentado los gastos, si tiene lo que necesita para acabarla?","Lucas 14:28"],["Fuego vine á meter en la tierra: ¿y qué quiero, si ya está encendido?","Lucas 12:49"],["Tira á alta mar, y echad vuestras redes para pescar.","Lucas 5:4"],["El cual á la verdad es la más pequeña de todas las simientes; mas cuando ha crecido, es la mayor de las hortalizas, y se hace árbol, que vienen las aves del cielo y hacen nidos en sus ramas.","Mateo 13:32"],["Dadme el parabién, porque he hallado mi oveja que se había perdido.","Lucas 15:6"],["Buena es la sal; mas si la sal fuere desabrida, ¿con qué la adobaréis? Tened en vosotros mismos sal; y tened paz los unos con los otros.","Marcos 9:50"],["Bien, buen siervo y fiel; sobre poco has sido fiel, sobre mucho te pondré: entra en el gozo de tu señor.","Mateo 25:21"],["En vuestra paciencia poseeréis vuestras almas.","Lucas 21:19"],["Estén ceñidos vuestros lomos, y vuestras antorchas encendidas.","Lucas 12:35"],["Mas el que perseverare hasta el fin, éste será salvo.","Mateo 24:13"],["Porque mi yugo es fácil, y ligera mi carga.","Mateo 11:30"],["Porque cualquiera que pide, recibe; y el que busca, halla; y al que llama, se abrirá.","Mateo 7:8"],["La mies á la verdad es mucha, mas los obreros pocos; por tanto, rogad al Señor de la mies que envíe obreros á su mies.","Lucas 10:2"],["Así alumbre vuestra luz delante de los hombres, para que vean vuestras obras buenas, y glorifiquen á vuestro Padre que está en los cielos.","Mateo 5:16"],["Mas no será así entre vosotros: antes cualquiera que quisiere hacerse grande entre vosotros, será vuestro servidor.","Marcos 10:43"],["Además, el reino de los cielos es semejante al tesoro escondido en el campo; el cual hallado, el hombre lo encubre, y de gozo de ello va, y vende todo lo que tiene, y compra aquel campo.","Mateo 13:44"],["Porque donde está vuestro tesoro, allí también estará vuestro corazón.","Lucas 12:34"],["Otra vez os digo, que si dos de vosotros se convinieren en la tierra, de toda cosa que pidieren, les será hecho por mi Padre que está en los cielos.","Mateo 18:19"],["Mirad, y guardaos de toda avaricia; porque la vida del hombre no consiste en la abundancia de los bienes que posee.","Lucas 12:15"],["Mirad las aves del cielo, que no siembran, ni siegan, ni allegan en alfolíes; y vuestro Padre celestial las alimenta. ¿No sois vosotros mucho mejores que ellas?","Mateo 6:26"],["Dad, y se os dará; medida buena, apretada, remecida, y rebosando darán en vuestro seno: porque con la misma medida que midiereis, os será vuelto á medir.","Lucas 6:38"],["Porque de suyo fructifica la tierra, primero hierba, luego espiga, después grano lleno en la espiga.","Marcos 4:28"],["El que es fiel en lo muy poco, también en lo más es fiel: y el que en lo muy poco es injusto, también en lo más es injusto.","Lucas 16:10"],["Mas os digo, que ni aun Salomón con toda su gloria fué vestido así como uno de ellos.","Mateo 6:29"],["Así, todo buen árbol lleva buenos frutos; mas el árbol maleado lleva malos frutos.","Mateo 7:17"],["Mas la que en buena tierra, éstos son los que con corazón bueno y recto retienen la palabra oída, y llevan fruto en paciencia.","Lucas 8:15"],["Bien, buen siervo y fiel; sobre poco has sido fiel, sobre mucho te pondré: entra en el gozo de tu señor.","Mateo 25:23"],["Y cualquiera que diere á uno de estos pequeñitos un vaso de agua fría solamente, en nombre de discípulo, de cierto os digo, que no perderá su recompensa.","Mateo 10:42"],["Semejante es al hombre que edifica una casa, el cual cavó y ahondó, y puso el fundamento sobre la peña; y cuando vino una avenida, el río dió con ímpetu en aquella casa, mas no la pudo menear: porque estaba fundada sobre la peña.","Lucas 6:48"]];
+const FLORES=[["Agrimonia","Yo muestro lo que siento con verdad y vivo en paz por dentro y por fuera."],["Álamo temblón","Yo camino tranquila y confiada; me siento protegida ante lo desconocido."],["Haya","Yo miro con tolerancia y encuentro lo bueno en cada persona y en mí."],["Centaura","Yo digo que sí y que no con libertad, y cuido mi propia voluntad."],["Cerato","Yo confío en mi intuición y decido con seguridad."],["Cerasifera","Yo actúo con calma y soy dueña de mis reacciones."],["Brote de castaño","Yo aprendo de cada experiencia y avanzo de una manera nueva."],["Achicoria","Yo amo con generosidad y en libertad, sin esperar nada a cambio."],["Clemátide","Yo estoy presente y llevo mis sueños a la acción."],["Manzano silvestre","Yo me acepto, me limpio de lo que no me suma y me quiero como soy."],["Olmo","Yo soy capaz de avanzar con mis proyectos con determinación, claridad y confianza en mis capacidades y en la vida."],["Genciana","Yo persevero con fe; cada paso me acerca a lo que quiero."],["Aulaga","Yo elijo la esperanza y me abro a nuevas posibilidades."],["Brezo","Yo escucho con el corazón y me siento acompañada y plena."],["Acebo","Yo vivo desde el amor y me alegro con el bien de los demás."],["Madreselva","Yo agradezco lo vivido y disfruto mi presente con ilusión."],["Hojarazo","Yo comienzo mi día con energía, frescura y ganas."],["Impaciencia","Yo fluyo con paciencia y respeto los tiempos de cada proceso."],["Alerce","Yo confío en mí, me atrevo y me doy permiso para lograrlo."],["Mímulo","Yo avanzo con valentía, paso a paso, frente a lo que me da temor."],["Mostaza","Yo recibo la luz y la alegría serena que hay en mí."],["Roble","Yo soy constante y también descanso y pido apoyo con sabiduría."],["Olivo","Yo recupero mi energía y honro mi descanso."],["Pino","Yo me perdono, me trato con cariño y merezco lo bueno."],["Castaño rojo","Yo cuido a quienes amo con confianza y les envío calma."],["Heliantemo","Yo tengo coraje y serenidad para responder en los momentos difíciles."],["Agua de roca","Yo soy flexible y amable conmigo, y disfruto el camino."],["Scleranthus","Yo decido con equilibrio y me mantengo firme en mi centro."],["Estrella de Belén","Yo recibo consuelo y recupero mi paz."],["Castaño dulce","Yo confío en que hay luz y sostén para mí, incluso cuando cuesta."],["Verbena","Yo comparto mi entusiasmo con calma y respeto otras miradas."],["Vid","Yo lidero con humildad e inspiro a otros a brillar."],["Nogal","Yo abrazo los cambios y sigo firme mi propio camino."],["Violeta de agua","Yo disfruto mi espacio y me vinculo con cercanía y sencillez."],["Castaño blanco","Yo tengo la mente serena y pienso con claridad."],["Avena silvestre","Yo reconozco mi propósito y elijo mi dirección con certeza."],["Rosa silvestre","Yo vivo con entusiasmo y participo activamente en mi vida."],["Sauce","Yo asumo mi poder de crear y suelto el rencor con ligereza."]];
+// dibujos propios de cada flor, en el orden de FLORES: [forma, color, centro, pétalos, punta]
+const DIBUJOS=[['espiga','#f2c522','#d98a12',5],['amento','#a58a92','#6f5560'],['amento','#b9c25a','#8c7a2e'],['ramo','#e77fa3','#f2c522',5,1],['ramo','#5f86d6','#f4efe0',5],['flor','#fffaf2','#e8b52c',5],['yema','#9a5b34','#7fa257'],['flor','#7fa6e8','#3f5fb5',18,2],['flor','#f6efd2','#cdb94a',6,1],['flor','#fbe3e8','#e8b52c',5],['ramo','#9c4a63','#5f2a44',8],['campana','#6b4fb8','#4a358c'],['espiga','#f6c81e','#e09a10',3],['espiga','#cf77b6','#8d3f7d',4],['baya','#fffdf6','#c8323a',4],['tubo','#f7e3a1','#e88aa0'],['amento','#a9c46c','#6f8f3f'],['flor','#d99ac4','#f4e3ee',5],['cono','#d4557a','#8f2f52'],['flor','#f8cf1f','#c0392b',5],['ramo','#f5d41c','#c99a0a',4],['amento','#c2b84a','#a5443a'],['ramo','#f8f3da','#d9b23a',4,1],['cono','#e5b93c','#9a6b25'],['espiga','#d9436b','#f2c522',5],['flor','#fbd61d','#e8920c',5],['agua','#8fc3de','#4f8fb8'],['ramo','#a8c46a','#6f8f3f',5,1],['flor','#fffef8','#e8c43a',6,1],['amento','#efe3b0','#b9a45a',1],['espiga','#b48ac9','#7a5594',5],['ramo','#c5d27a','#8a9c3a',5],['ramo','#b7c96b','#7a8f34',4,1],['flor','#d9c6ee','#f2c522',5],['espiga','#fffaf4','#e07a8a',5],['avena','#b5bd72','#8a8f4a'],['flor','#f7c3d2','#edb52e',5,2],['amento','#e3d766','#a9b04a',1]];
+function dibujo(n){
+  const [forma,c,d,p=5,punta=0]=DIBUJOS[n],v='#6f8f5a',o=[];
+  const linea=(x,y,a,b,w=2,col=v)=>o.push(`<path d="M${x} ${y}Q${(x+a)/2+6} ${(y+b)/2} ${a} ${b}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`);
+  const elipse=(x,y,rx,ry,col,g=0,borde=d)=>o.push(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${col}" stroke="${borde}" stroke-width=".6" transform="rotate(${g} ${x} ${y})"/>`);
+  const hoja=(x,y,g,l=34)=>{o.push(`<g transform="translate(${x} ${y}) rotate(${g})"><path d="M0 0Q${l/2} ${-l/3} ${l} 0Q${l/2} ${l/3} 0 0Z" fill="#8fab72"/><path d="M0 0H${l*.85}" stroke="#5c7a48" stroke-width=".8"/></g>`)};
+  const flor=(x,y,r)=>{for(let i=0;i<p;i++){const a=360/p*i,w=Math.min(r*.6,r*3/p)*(punta===1?.7:1);
+    const forma=punta===1?`M0 0Q${w} ${-r*.45} 0 ${-r}Q${-w} ${-r*.45} 0 0Z`:punta===2?`M0 0C${w*1.5} ${-r*.5} ${w} ${-r*1.15} 0 ${-r*.85}C${-w} ${-r*1.15} ${-w*1.5} ${-r*.5} 0 0Z`:`M0 0C${w*1.5} ${-r*.3} ${w*1.2} ${-r} 0 ${-r}C${-w*1.2} ${-r} ${-w*1.5} ${-r*.3} 0 0Z`;
+    o.push(`<path d="${forma}" fill="${c}" stroke="${d}" stroke-width="${r>15?.9:.5}" transform="translate(${x} ${y}) rotate(${a})"/>`)}
+    elipse(x,y,r*.2,r*.2,d);
+    if(r>25)for(let i=0;i<10;i++){const a=i*.628;linea(x,y,x+Math.cos(a)*r*.38,y+Math.sin(a)*r*.38,.8,d);elipse(x+Math.cos(a)*r*.4,y+Math.sin(a)*r*.4,2,2,d)}};
+  if(forma==='flor'){linea(100,190,100,90,3);hoja(102,160,-28,44);hoja(100,145,208,40);flor(100,82,56)}
+  else if(forma==='ramo'){const s=p===8?5:12;linea(100,190,100,110,3);hoja(100,170,-25);hoja(100,150,205);
+    [[100,50],[64,72],[136,70],[82,98],[124,102],[100,74],[52,108],[148,104]].forEach(([x,y])=>{linea(100,135,x,y,1.4);
+      if(p===8)for(let i=0;i<9;i++)elipse(x+Math.cos(i*.7)*9,y+Math.sin(i*.7)*9,3.4,3.4,i%2?c:d);else flor(x,y,s+3)})}
+  else if(forma==='espiga'){linea(100,192,100,30,3);hoja(100,178,-22,46);hoja(100,160,202,42);
+    for(let i=0;i<13;i++){const y=36+i*9.5,x=100+(i%2?1:-1)*(6+i*1.3);linea(100,y+6,x,y,1.2);flor(x,y,6+i*.6)}elipse(100,28,4,7,c)}
+  else if(forma==='amento'){const b0=p===1?100:0;o.push(`<g transform="translate(0 ${b0})">`);linea(30,40,172,52,4,'#8a6a48');hoja(50,42,-55);hoja(150,50,-35);hoja(105,46,-95,30);
+    [[56,42,80],[88,45,120],[120,48,98],[152,51,72]].forEach(([x,y,l])=>{const arriba=p===1,h=arriba?Math.min(l,44):l;linea(x,y,x,arriba?y-6:y+8,1.2);
+      for(let i=0;i<h/6;i++)for(const k of[-1,0,1])elipse(x+k*4+(i%2)*2,arriba?y-8-i*6+(k?3:0):y+10+i*6+(k?0:3),3.4,4,k?c:d,k*25)});o.push('</g>')}
+  else if(forma==='campana'){linea(100,192,100,110,3);hoja(100,170,-35,46);hoja(100,170,215,46);
+    [[100,58,1.2],[62,90,.8],[140,94,.8]].forEach(([x,y,s])=>{linea(100,140,x,y+22*s,2);o.push(`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-12 30C-16 8-20-8-28-22L-14-16L-9-30L0-18L9-30L14-16L28-22C20-8 16 8 12 30Q0 38-12 30Z" fill="${c}" stroke="${d}"/><path d="M0-16V28M-9-12Q-6 8-5 30M9-12Q6 8 5 30" stroke="${d}" fill="none" stroke-width=".8"/></g>`)})}
+  else if(forma==='tubo'){linea(100,192,100,105,3);hoja(100,170,-20,46);hoja(100,170,200,46);
+    for(let i=0;i<7;i++){const a=-165+i*25;o.push(`<g transform="translate(100 108) rotate(${a})"><path d="M0-2C20-4 40-9 58-10Q70-12 72-22Q80-4 68 8Q62 14 58 4C40 2 20 3 0 2Z" fill="${i%2?c:d}" stroke="#b9765f" stroke-width=".7"/><path d="M62-4Q78 6 88 4" stroke="#c99a2e" fill="none"/><circle cx="88" cy="4" r="2" fill="#c99a2e"/></g>`)}}
+  else if(forma==='baya'){linea(40,160,160,60,3,'#8a6a48');
+    [[62,142,-160],[84,124,35],[112,102,-140],[140,80,20],[155,64,-75]].forEach(([x,y,g])=>o.push(`<path d="M0 0L10-12L18-8L28-18L34-9L48-10L58 0L48 10L34 9L28 18L18 8L10 12Z" fill="#3f6b45" stroke="#274a30" transform="translate(${x} ${y}) rotate(${g})"/>`));
+    [[92,112],[104,124],[86,132]].forEach(([x,y])=>elipse(x,y,9,9,d,0,'#7d1c24'));[[118,90],[132,92],[72,134]].forEach(([x,y])=>flor(x,y,9))}
+  else if(forma==='cono'){linea(36,170,166,44,4,'#8a6a48');
+    for(let i=0;i<9;i++){const x=46+i*14,y=160-i*13.5;for(let k=0;k<7;k++){linea(x,y,x-24+k*4,y-20-k,1,'#6f9a5f');linea(x,y,x+20+k,y+18-k*4,1,'#6f9a5f')}}
+    [[76,108],[128,66],[126,118]].forEach(([x,y])=>{for(let f=0;f<6;f++)for(let k=0;k<4-(f>3);k++)elipse(x+k*6-9+(f>3?3:0),y+f*6-14,5,4.5,f%2?c:d)})}
+  else if(forma==='yema'){linea(100,192,100,120,9,'#8a6a48');
+    o.push(`<path d="M100 30C136 64 136 108 100 130C64 108 64 64 100 30Z" fill="${c}" stroke="#5f3820"/>`);
+    ['M100 130C70 112 74 78 92 58C90 88 100 104 100 130Z','M100 130C130 112 126 78 108 58C110 88 100 104 100 130Z'].forEach(f=>o.push(`<path d="${f}" fill="#b9774a" stroke="#5f3820"/>`));hoja(100,132,-15,52);hoja(100,132,195,52)}
+  else if(forma==='avena'){linea(100,192,104,28,2.5);linea(100,185,70,90,2,c);
+    [[104,32,62,62],[103,52,148,80],[102,74,58,104],[101,94,144,124],[101,118,70,142],[101,70,138,52]].forEach(([x,y,a,b])=>{linea(x,y,a,b,1,d);const g=a<x?18:-18;elipse(a-3,b+13,4,15,c,g+8);elipse(a+4,b+12,4,14,'#cdd08e',g-8);linea(a,b+24,a+(a<x?-8:8),b+38,.7,d)})}
+  else{o.push(`<path d="M100 22C128 66 150 92 150 120a50 50 0 0 1-100 0C50 92 72 66 100 22Z" fill="${c}" stroke="${d}" stroke-width="1.5"/><path d="M72 118a28 30 0 0 0 20 30" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`);
+    [0,1,2].forEach(i=>o.push(`<path d="M${40+i*10} ${178+i*7}q15-9 30 0t30 0t30 0t${30-i*20} 0" stroke="${d}" fill="none" stroke-width="1.5"/>`))}
+  return `<svg viewBox="0 0 200 200" aria-hidden="true">${o.join('')}</svg>`;
+}
+let barajandoFlor=false;
+// sale al azar entre las que menos han salido: ninguna se repite hasta completar las 38
+function eligeFlor(){
+  const veces=FLORES.map(()=>0);Object.values(dias).forEach(d=>{if(veces[d.flor]!=null)veces[d.flor]++});
+  const min=Math.min(...veces),libres=veces.map((v,i)=>v===min?i:-1).filter(i=>i>=0);
+  return libres[crypto.getRandomValues(new Uint32Array(1))[0]%libres.length];
+}
+function barajarFlor(btn){
+  if(barajandoFlor)return;barajandoFlor=true;
+  const d=hoy,n=eligeFlor(),cara=btn.lastChild;
+  btn.classList.add('mezcla');btn.disabled=true;
+  const t=setInterval(()=>cara.textContent=FLORES[Math.floor(Math.random()*FLORES.length)][0],160);
+  setTimeout(async()=>{clearInterval(t);barajandoFlor=false;const x=dias[d]||(dias[d]={});x.flor=n;pintaFlor();if(await guardar('dias/'+d,x))pintaLog()},3000);
+}
+function mazo(texto,cara,accion){
+  const m=el('button','mazo1');m.setAttribute('aria-label',texto);m.append(el('i'),el('i'),el('i','',cara));m.onclick=()=>accion(m);
+  const c=el('div','pila');c.append(m,el('p','',texto));return c;
+}
+function pintaFlor(){
+  if(barajandoFlor)return;
+  const f=FLORES[dia().flor];
+  if(f){
+    const t=el('div','flor');t.innerHTML=dibujo(dia().flor);t.append(el('h3','',f[0]),el('p','',f[1]));
+    $('mazoFlor').replaceChildren();$('flor').replaceChildren(el('h3','aplica','Mi flor de Bach'),t);return}
+  $('flor').replaceChildren();
+  $('mazoFlor').replaceChildren(...(hoy===real()&&cargado?[mazo('Mi flor','✿',barajarFlor)]:[]));
+}
 function barajar(btn,aviso){
   if(barajando)return;barajando=true;
-  const d=hoy,n=azar(),cara=btn.lastChild;
+  const d=hoy,n=azar(),cara=btn.lastChild;aviso=btn.nextSibling;
   btn.classList.add('mezcla');btn.disabled=true;aviso.textContent='Barajando…';
   const t=setInterval(()=>cara.textContent=CARTAS[azar()][0],160);
   setTimeout(async()=>{clearInterval(t);barajando=false;const x=dias[d]||(dias[d]={});x.carta=n;pintaCarta();if(await guardar('dias/'+d,x))pintaLog()},4000);
 }
 function pintaCarta(){
+  pintaFlor();
   if(barajando)return;
+  $('mazoTarot').replaceChildren();
   $('yeshua').hidden=true;
   const n=dia().carta,c=CARTAS[n];
   if(c){
@@ -282,9 +359,8 @@ function pintaCarta(){
     $('yeshua').replaceChildren(el('h2','','Mensaje de Yeshua'),q,el('p','cita',cita+' (Reina-Valera 1909). Lo dijo Yeshua (Jesús).'));$('yeshua').hidden=false;return}
   if(hoy!==real()){$('carta').replaceChildren(el('p','','Ese día no sacaste carta.'));return}
   if(!cargado){$('carta').replaceChildren(el('p','','Cargando tu carta…'));return}
-  const m=el('button','mazo1'),aviso=el('p','','Respira, piensa en tu día y toca la carta.');aviso.style.textAlign='center';
-  m.setAttribute('aria-label','Barajar y sacar mi carta');m.append(el('i'),el('i'),el('i','','✦'));m.onclick=()=>barajar(m,aviso);
-  $('carta').replaceChildren(aviso,m);
+  $('carta').replaceChildren();
+  $('mazoTarot').replaceChildren(mazo('Mi carta','✦',m=>barajar(m)));
 }
 function pinta(){
   $('fecha').textContent=fecha(hoy);$('dia').value=hoy;$('dia').max=real();$('ahora').hidden=hoy===real();
