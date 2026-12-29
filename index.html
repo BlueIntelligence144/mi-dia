@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi día Dani</title>
+<meta name="claude:search" content="Planner y mini CRM de ventas en tonos rosados. Se anotan contactos, cotizaciones y cierres del día, metas semanales y mensuales, personas por etapa, brief, cierre y objetivos personales.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}#app{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+/* layout: tapa tipo cuaderno, pestañas, una hoja por vista */
+:root{--bg:#f6f0e4;--card:#fffdf9;--tx:#1f2a48;--ac:#8c1d3f;--oro:#d8b47c;--ln:#d9cbb0;--sv:#f1e8d6;--f1:"Instrument Serif",Georgia,serif;--f2:Jost,system-ui,sans-serif;--fs:"Pinyon Script",cursive;color-scheme:light}
+body{background:linear-gradient(160deg,#fbf8f1,var(--bg) 45%,#eee3cd) fixed,var(--bg);color:var(--tx);font:400 15px/1.5 var(--f2)}
+main{max-width:760px;margin:0 auto;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+header{text-align:center}
+.kicker{display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+h1{font:400 clamp(40px,11vw,68px)/.95 var(--f1);text-transform:uppercase;margin:6px 0 0}
+h1 span,.script{font-family:var(--fs);text-transform:none;color:var(--ac);display:block;line-height:1.1}
+h1 span{font-size:.62em}
+#fecha{text-transform:uppercase;letter-spacing:.16em;font-size:12px;margin:8px 0 12px}
+h2{font:400 30px/1.1 var(--f1);text-transform:uppercase;letter-spacing:.02em;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--tx)}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--tx)}
+nav a{color:inherit;text-decoration:none;text-align:center;padding:10px 2px;font:400 18px var(--f1);text-transform:uppercase;letter-spacing:.04em}
+nav a[aria-current]{background:var(--tx);color:var(--card)}
+.vista{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+section{background:var(--card);border:1px solid var(--ln);border-radius:4px 14px 14px 4px;padding:20px 18px 20px 30px;min-width:0;position:relative;box-shadow:0 10px 24px -16px #5a421f}
+section::before{content:"";position:absolute;top:18px;bottom:18px;left:9px;width:9px;background:radial-gradient(circle,var(--tx) 3.5px,transparent 4px) 0 0/9px 24px repeat-y;opacity:.55}
+input,select,button{font:inherit;color:inherit;border:1px solid var(--ln);border-radius:8px;padding:8px 10px;background:#fffdf8;min-width:0}
+input[data-d]{border-width:0 0 1px;border-radius:0;background:transparent;padding:7px 2px}
+input,select{width:100%}button{cursor:pointer;border-radius:999px}
+button.on,button.p{background:var(--ac);border-color:var(--ac);color:#fff}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+label{display:block;margin-top:18px;font:400 19px var(--f1)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.centro{justify-content:center}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.tile+.tile{border-left:1px solid var(--ln)}
+.tile b{display:block;font:400 56px/1 var(--f1);color:var(--ac);font-variant-numeric:tabular-nums}
+.tile div:nth-child(2){font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.tile button{width:34px;height:34px;padding:0}
+.bar{height:5px;background:var(--sv);margin:2px 0 10px}.bar i{display:block;height:100%;background:var(--oro)}
+#avance div{font:400 20px var(--f1);text-transform:uppercase;margin:10px 0 4px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--ac)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border-top:1px solid var(--ln);padding:10px 0;align-items:center}
+.lead span{overflow-wrap:anywhere}.lead small{display:block}
+#obj label{font:400 15px var(--f2);margin:0}
+.vence{color:var(--ac);font-weight:600}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:8px}
+.cols h3{margin:0;font:400 21px var(--f1);text-transform:uppercase;background:var(--sv);border-left:3px solid var(--oro);padding:4px 10px}
+.cols>div>small{display:block;padding:8px 2px;opacity:.7}
+#msg{background:var(--oro);border-radius:8px;padding:10px 14px}
+</style>
+</head>
+<body>
+<main>
+<header><div class="kicker"><span>Tu visión</span><span>Tu foco</span></div>
+<h1><span>enfócate en</span>La versión<br>de ti<span>que quieres ser</span></h1>
+<div id="fecha"></div>
+<div class="row centro"><button data-l="cb">Cruz Blanca</button><button data-l="cen">Cenlud</button></div></header>
+<nav aria-label="Secciones"><a href="#hoy">Hoy</a><a href="#clientes">Clientes</a><a href="#cierre">Cierre</a><a href="#metas">Metas</a></nav>
+<div id="msg" role="status" hidden></div>
+<form id="login" hidden><section><h2>Entrar</h2><label for="mail">Correo</label><input id="mail" type="email" autocomplete="username" required><label for="clave">Clave</label><input id="clave" type="password" autocomplete="current-password" required><p><button class="p">Entrar</button></p></section></form>
+<div id="app" hidden>
+
+<div class="vista" data-vista="hoy">
+<section><h2>Hoy</h2><div class="tres" id="hoy"></div>
+<label for="resultado">Mi resultado principal de hoy</label><input id="resultado" data-d maxlength="140">
+<label for="p1">Tres personas que contacto sí o sí</label><input id="p1" data-d maxlength="60" aria-label="Persona 1"><input id="p2" data-d maxlength="60" aria-label="Persona 2"><input id="p3" data-d maxlength="60" aria-label="Persona 3">
+<label for="compromisos">Entrevistas y compromisos</label><input id="compromisos" data-d maxlength="160"></section>
+</div>
+<div class="vista" data-vista="clientes">
+<section><h2>Mis clientes</h2>
+<form id="nuevo" class="row"><input id="n" required maxlength="60" placeholder="Nombre" aria-label="Nombre" style="flex:2 1 160px;width:auto"><input id="t" maxlength="20" type="tel" placeholder="Teléfono" aria-label="Teléfono" style="flex:1 1 130px;width:auto"><input id="f" type="date" aria-label="Próximo contacto" style="flex:1 1 130px;width:auto"><input id="obsn" maxlength="140" placeholder="Observación breve de contacto" aria-label="Observación" style="flex:3 1 220px;width:auto"><button class="p">Agregar</button></form>
+<p><small>Observaciones solo de contacto, sin datos de salud ni renta.</small></p>
+<div class="cols" id="embudo"></div></section>
+</div>
+<div class="vista" data-vista="cierre">
+<section><h2>Cierre del día</h2>
+<label for="a1">3 cosas nuevas que aprendí</label><input id="a1" data-d aria-label="Aprendizaje 1"><input id="a2" data-d aria-label="Aprendizaje 2"><input id="a3" data-d aria-label="Aprendizaje 3">
+<label for="m1">2 cosas por mejorar</label><input id="m1" data-d aria-label="Mejora 1"><input id="m2" data-d aria-label="Mejora 2">
+<label for="gracias">Hoy agradezco</label><input id="gracias" data-d>
+<label for="abro">Mañana me abro a mejorar</label><input id="abro" data-d></section>
+</div>
+<div class="vista" data-vista="metas">
+<section><h2>Mis metas</h2><div id="avance"></div>
+<details><summary>Cambiar metas</summary><div id="metas"></div></details></section>
+<section><h2>Mis objetivos personales</h2><div id="obj"></div>
+<form id="nobj" class="row"><input id="o" required maxlength="100" placeholder="Nuevo objetivo" aria-label="Nuevo objetivo" style="flex:1;width:auto"><button class="p">Agregar</button></form></section>
+</div>
+<p class="row centro"><button id="salir" hidden>Cerrar sesión</button></p>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const KPI=[['c','Contactos'],['q','Cotizaciones'],['v','Ventas']];
+const ETAPAS=[['contactar','Contactar'],['cotizar','Cotizar'],['concretar','Concretar'],['cerrado','Cerrado']];
+let linea='cb',hoy=iso(new Date()),db=null,dias={},leads=[],metas={},objs=[];
+try{linea=localStorage.getItem('linea')||'cb'}catch(e){}
+const dia=()=>dias[hoy]||(dias[hoy]={});
+const msg=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+async function guardar(ruta,datos){
+  if(!db){msg('Entra con tu cuenta para guardar.');return false}
+  try{await db.doc(ruta).set(datos);msg('');return true}catch(e){msg('No se pudo guardar. Revisa tu conexión e intenta otra vez.');return false}
+}
+function pintaHoy(){
+  $('hoy').replaceChildren(...KPI.map(([k,n])=>{
+    const t=el('div','tile'),val=(dia()[linea]||{})[k]||0,r=el('div');
+    [['−',-1],['+',1]].forEach(([s,d])=>{const b=el('button','',s);b.setAttribute('aria-label',(d>0?'Sumar ':'Restar ')+n);b.onclick=()=>{const x=dia();x[linea]={...x[linea],[k]:Math.max(0,val+d)};pinta();guardar('dias/'+hoy,x)};r.append(b,' ')});
+    t.append(el('b','',val),el('div','',n),r);return t}));
+}
+function pintaAvance(){
+  const h=new Date(),lun=iso(new Date(h.getFullYear(),h.getMonth(),h.getDate()-(h.getDay()+6)%7));
+  const out=[];
+  [['sem','Semana',f=>f>=lun&&f<=hoy],['mes','Mes',f=>f.slice(0,7)===hoy.slice(0,7)]].forEach(([p,n,ok])=>{
+    out.push(el('div','',n));
+    KPI.forEach(([k,nk])=>{
+      const s=Object.keys(dias).filter(ok).reduce((a,f)=>a+((dias[f][linea]||{})[k]||0),0),m=((metas[linea]||{})[p]||{})[k]||0;
+      const b=el('div','bar'),i=el('i');i.style.width=(m?Math.min(100,s/m*100):0)+'%';b.append(i);
+      out.push(el('small','',nk+': '+s+(m?' de '+m:' (sin meta)')),b);
+    });
+  });
+  $('avance').replaceChildren(...out);
+  if($('metas').contains(document.activeElement))return;
+  $('metas').replaceChildren(...[['sem','semana'],['mes','mes']].flatMap(([p,n])=>KPI.map(([k,nk])=>{
+    const l=el('label','',nk+' por '+n),i=el('input');i.type='number';i.min=0;i.value=((metas[linea]||{})[p]||{})[k]||'';
+    i.onchange=()=>{const x=metas[linea]||{};x[p]={...x[p],[k]:Math.max(0,+i.value||0)};metas[linea]=x;guardar('config/metas',metas);pintaAvance()};
+    l.append(i);return l})));
+}
+function pintaEmbudo(){
+  if($('embudo').contains(document.activeElement)&&document.activeElement.tagName==='INPUT'&&document.activeElement.type!=='date')return;
+  $('embudo').replaceChildren(...ETAPAS.map(([id,n])=>{
+    const lista=leads.filter(x=>x.linea===linea&&x.etapa===id).sort((a,b)=>(a.proximo||'9').localeCompare(b.proximo||'9'));
+    const c=el('div');c.append(el('h3','',n+' · '+lista.length));
+    if(!lista.length)c.append(el('small','','Nadie por ahora'));
+    lista.forEach(x=>{
+      const {id:key,...d}=x,f=el('div','lead'),info=el('span','',x.nombre);
+      info.append(el('small',x.proximo&&x.proximo<=hoy&&id!=='cerrado'?'vence':'',[x.fono,x.proximo&&'Próximo: '+x.proximo.split('-').reverse().join('/')].filter(Boolean).join(' · ')));
+      const s=el('select');s.setAttribute('aria-label','Etapa de '+x.nombre);ETAPAS.forEach(([v,t])=>s.add(new Option(t,v,false,v===id)));
+      s.onchange=()=>guardar('leads/'+key,{...d,etapa:s.value});
+      const fe=el('input');fe.type='date';fe.value=x.proximo||'';fe.setAttribute('aria-label','Próximo contacto de '+x.nombre);fe.onchange=()=>guardar('leads/'+key,{...d,proximo:fe.value});
+      const q=el('button','','Quitar');q.onclick=async()=>{if(q.textContent==='Quitar'){q.textContent='¿Seguro?';return}try{await db.doc('leads/'+key).delete()}catch(e){msg('No se pudo quitar.')}};
+      const ob=el('input');ob.maxLength=140;ob.value=x.nota||'';ob.placeholder='Observación';ob.setAttribute('aria-label','Observación de '+x.nombre);ob.style.gridColumn='1/-1';ob.onchange=()=>guardar('leads/'+key,{...d,nota:ob.value.trim()});
+      f.append(info,s,fe,q,ob);c.append(f)});
+    return c}));
+}
+function pintaObj(){
+  $('obj').replaceChildren(...objs.map((o,i)=>{
+    const r=el('div','lead'),l=el('label'),c=el('input');c.type='checkbox';c.checked=o.hecho;c.style.width='auto';
+    c.onchange=()=>{objs[i].hecho=c.checked;guardar('config/personal',{items:objs});pintaObj()};
+    l.append(c,' '+o.t);
+    const q=el('button','','Quitar');q.onclick=()=>{objs.splice(i,1);guardar('config/personal',{items:objs});pintaObj()};
+    r.append(l,q);return r}));
+}
+function pinta(){
+  $('fecha').textContent=new Date().toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});
+  document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===linea));
+  document.querySelectorAll('[data-d]').forEach(i=>{if(i!==document.activeElement)i.value=dia()[i.id]||''});
+  pintaHoy();pintaAvance();pintaEmbudo();pintaObj();
+}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{linea=b.dataset.l;try{localStorage.setItem('linea',linea)}catch(e){}pinta()});
+document.querySelectorAll('[data-d]').forEach(i=>i.onchange=()=>{const x=dia();x[i.id]=i.value;guardar('dias/'+hoy,x)});
+$('nuevo').onsubmit=async e=>{e.preventDefault();const ok=await guardar('leads/'+crypto.randomUUID(),{nombre:$('n').value.trim(),fono:$('t').value.trim(),proximo:$('f').value,nota:$('obsn').value.trim(),linea,etapa:'contactar'});if(ok)$('nuevo').reset()};
+$('nobj').onsubmit=e=>{e.preventDefault();objs.push({t:$('o').value.trim(),hecho:false});guardar('config/personal',{items:objs});$('nobj').reset();pintaObj()};
+function ver(){
+  const n=['clientes','cierre','metas'].find(v=>location.hash==='#'+v)||'hoy';
+  document.querySelectorAll('[data-vista]').forEach(d=>d.hidden=d.dataset.vista!==n);
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange',ver);ver();
+setInterval(()=>{const h=iso(new Date());if(h!==hoy){document.activeElement.blur();hoy=h;pinta()}},60000);
+pinta();
+const sb=window.supabase.createClient('https://ztolkvtzlrinoesiosqq.supabase.co','sb_publishable_Eg4OK0HX4OuwNjnez-moDg_HeD0yS6a');
+const oyentes={},ver_=r=>r.error?Promise.reject(r.error):r.data;
+async function leer(c){
+  const filas=ver_(await sb.from('mi_dia_docs').select('id,datos').eq('coleccion',c));
+  oyentes[c]&&oyentes[c]({docs:filas.map(f=>({id:f.id,data:()=>f.datos}))});
+}
+const base={
+  doc:ruta=>{const [c,id]=ruta.split('/');return{
+    set:async datos=>{ver_(await sb.from('mi_dia_docs').upsert({coleccion:c,id,datos,actualizado:new Date().toISOString()},{onConflict:'user_id,coleccion,id'}));await leer(c)},
+    delete:async()=>{ver_(await sb.from('mi_dia_docs').delete().eq('coleccion',c).eq('id',id));await leer(c)}}},
+  collection:c=>({onSnapshot:(f,mal)=>{oyentes[c]=f;leer(c).catch(mal)}})
+};
+let dentro=false;
+function entrar(sesion){
+  $('login').hidden=!!sesion;$('app').hidden=!sesion;$('salir').hidden=!sesion;
+  if(!sesion){if(dentro)location.reload();return}
+  if(dentro)return;dentro=true;db=base;msg('');
+  const mal=()=>msg('No se pudieron leer tus datos. Recarga la página.');
+  db.collection('dias').onSnapshot(s=>{dias={};s.docs.forEach(d=>dias[d.id]={...d.data()});pinta()},mal);
+  db.collection('leads').onSnapshot(s=>{leads=s.docs.map(d=>({...d.data(),id:d.id}));pintaEmbudo()},mal);
+  db.collection('config').onSnapshot(s=>{s.docs.forEach(d=>{if(d.id==='metas')metas=d.data();if(d.id==='personal')objs=(d.data().items||[]).map(o=>({...o}))});pinta()},mal);
+  // al volver a la app, trae lo anotado en otro dispositivo
+  addEventListener('focus',()=>['dias','leads','config'].forEach(c=>leer(c).catch(mal)));
+}
+$('login').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:$('mail').value.trim(),password:$('clave').value});msg(error?'No se pudo entrar. Revisa tu correo y clave.':'')};
+$('salir').onclick=()=>sb.auth.signOut();
+sb.auth.onAuthStateChange((_,sesion)=>setTimeout(()=>entrar(sesion),0));
+</script>
+
+</body>
+</html>
